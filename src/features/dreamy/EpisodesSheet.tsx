@@ -116,9 +116,18 @@ export function EpisodesSheet() {
             <div
               className="relative h-[104px] w-[74px] shrink-0 overflow-hidden rounded-xl"
               style={{ backgroundImage: series.posterGradient }}
-              aria-hidden="true"
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
+              {series.posterUrl ? (
+                <img
+                  src={series.posterUrl}
+                  alt={series.title}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+              ) : null}
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10"
+                aria-hidden="true"
+              />
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">

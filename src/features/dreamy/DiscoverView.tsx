@@ -1,7 +1,7 @@
 // DiscoverView — SCR_DISCOVER: 탐색 허브 (검색 · 정렬 · 장르 필터 · 포스터 그리드)
 // 결과 목록은 항상 계약 함수 filterDiscoverSeries(catalog, discover)로만 만든다.
 import { useMemo } from 'react';
-import { Bookmark, Flame, Play, RotateCcw, Search, X } from 'lucide-react';
+import { Bookmark, Flame, RotateCcw, Search, X } from 'lucide-react';
 import type { DiscoverSort, GenreId, Series } from '@/contracts/schema';
 import { filterDiscoverSeries } from '@/contracts/rules';
 import { catalog, t } from '@/core/data/catalogLoader';
@@ -36,17 +36,20 @@ function PosterCard({ series, isBookmarked, onOpen }: PosterCardProps) {
           style={{ backgroundImage: series.posterGradient }}
           aria-hidden="true"
         />
-        {/* 하단 시네마 스크림 */}
+        {/* 세로 포스터 원본 (없으면 그라데이션이 배경으로 남는다) */}
+        {series.posterUrl ? (
+          <img
+            src={series.posterUrl}
+            alt={series.title}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : null}
+        {/* 하단 시네마 스크림 — 하단 메타 가독성 확보 */}
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"
           aria-hidden="true"
         />
-        {/* 중앙 재생 장식 */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white/80 backdrop-blur-sm transition-transform duration-200 group-active:scale-90">
-            <Play className="h-5 w-5 translate-x-[1px] fill-current" />
-          </span>
-        </div>
         {/* 좌상단 배지 */}
         {series.badgeKey ? (
           <span className="absolute top-2 left-2 rounded-md bg-rose-500/95 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase shadow-sm">

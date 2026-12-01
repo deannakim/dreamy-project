@@ -31,6 +31,14 @@ function ContinueCard({ series, entry, onOpen }: ContinueCardProps) {
             style={{ backgroundImage: series.posterGradient }}
             aria-hidden="true"
           />
+          {series.posterUrl ? (
+            <img
+              src={series.posterUrl}
+              alt={series.title}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          ) : null}
           <div
             className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
             aria-hidden="true"
@@ -104,15 +112,18 @@ function BookmarkCard({ series, onOpen, onToggleBookmark }: BookmarkCardProps) {
           style={{ backgroundImage: series.posterGradient }}
           aria-hidden="true"
         />
+        {series.posterUrl ? (
+          <img
+            src={series.posterUrl}
+            alt={series.title}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        ) : null}
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white/80 backdrop-blur-sm">
-            <Play className="h-4 w-4 translate-x-[1px] fill-current" />
-          </span>
-        </div>
 
         {/* 우상단 찜 해제 */}
         <button
