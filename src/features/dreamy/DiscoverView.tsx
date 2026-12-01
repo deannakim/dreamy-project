@@ -101,7 +101,7 @@ export function DiscoverView() {
 
   return (
     <div className="h-full overflow-y-auto no-scrollbar pb-6">
-      <header className="sticky top-0 z-10 border-b border-white/5 bg-[#09090d]/95 px-4 pt-4 pb-3 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-white/5 bg-[#09090d] px-4 pt-4 pb-3">
         <h1 className="text-lg font-bold text-white">{t('discover.title')}</h1>
 
         {/* 검색 */}
@@ -194,7 +194,7 @@ export function DiscoverView() {
         <>
           {/* 추천 히어로 스포트라이트 — 기본 탐색 상태에서만 1개 노출 */}
           {featuredSeries ? (
-            <div className="relative mx-4 mt-4 h-44 overflow-hidden rounded-2xl border border-white/10 shadow-xl">
+            <div className="relative isolate z-0 mx-4 mt-4 h-44 overflow-hidden rounded-2xl border border-white/10 shadow-xl">
               <div
                 className="absolute inset-0"
                 style={{ backgroundImage: featuredSeries.posterGradient }}
