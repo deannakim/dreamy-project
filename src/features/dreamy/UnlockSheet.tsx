@@ -65,9 +65,16 @@ export function UnlockSheet() {
               style={{ backgroundImage: series.posterGradient }}
               aria-hidden="true"
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
+              {series.posterUrl ? (
+                <img
+                  src={series.posterUrl}
+                  alt={series.title}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+              ) : null}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/25" />
               <Lock
-                className="absolute inset-0 m-auto h-4 w-4 text-white/70"
+                className="absolute inset-0 m-auto h-4 w-4 text-white/85"
                 strokeWidth={2.2}
               />
             </div>

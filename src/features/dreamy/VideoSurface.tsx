@@ -261,6 +261,9 @@ export function VideoSurface({
 
   const subtitleText = getActiveSubtitleText(episode, localTimeSec);
 
+  // 폴백 시네마 씬 모드의 배경 포스터 (회차 포스터 우선, 없으면 시리즈 포스터)
+  const posterSrc = episode.posterUrl || series.posterUrl;
+
   return (
     <div
       className="relative h-full w-full overflow-hidden bg-black"
@@ -287,28 +290,30 @@ export function VideoSurface({
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 to-transparent" />
 
-      {/* 폴백 스토리보드 모드 */}
+      {/* 폴백 시네마 씬 모드 — 포스터 Ken Burns 재생 */}
       {fallbackMode && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center"
+          className="absolute inset-0 overflow-hidden"
           style={{ backgroundImage: series.posterGradient }}
           data-fallback-mode="true"
         >
-          {/* 은은한 시네마 비네트 */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                'radial-gradient(ellipse at center, rgba(0,0,0,0) 38%, rgba(0,0,0,0.62) 100%)',
-            }}
-          />
-          <span className="relative inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10px] font-medium tracking-tight text-white/85 backdrop-blur-xs">
-            <Film className="h-3 w-3" strokeWidth={2} />
+          {posterSrc ? (
+            <img
+              src={posterSrc}
+              alt={series.title}
+              className={`h-full w-full object-cover object-top animate-dreamy-kenburns ${isActive ? '' : 'kenburns-paused'}`}
+            />
+          ) : null}
+
+          {/* 은은한 상·하단 시네마 스크림 (중앙 인물 얼굴부는 맑게 유지) */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
+
+          {/* 얼굴을 가리지 않는 소형 폴백 필 — 헤더 아래 좌상단 */}
+          <span className="absolute top-14 left-4 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[9px] font-medium tracking-tight text-white/70 backdrop-blur-xs">
+            <Film className="h-2.5 w-2.5" strokeWidth={2} />
             {t('player.fallback_badge')}
           </span>
-          <p className="relative max-w-[85%] text-[15px] font-semibold leading-snug text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
-            {episode.title}
-          </p>
         </div>
       )}
 
