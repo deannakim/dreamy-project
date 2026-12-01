@@ -2,7 +2,7 @@
 // 전체 회차를 세로 스냅 슬라이드로 렌더링하고, 잠긴 회차는 해금 카드로 대체한다.
 // 단일 활성 비디오 불변식: 활성 회차는 getActiveVideoId 로만 계산한다.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ListVideo, Lock, RotateCcw, Sparkles } from 'lucide-react';
+import { ChevronLeft, ListVideo, Lock, Repeat, RotateCcw, Sparkles } from 'lucide-react';
 import type { Episode, Series } from '@/contracts/schema';
 import { formatTimeSec, getActiveVideoId, isEpisodeUnlocked } from '@/contracts/rules';
 import { catalog, t } from '@/core/data/catalogLoader';
@@ -86,6 +86,7 @@ export function SeriesPlayerView() {
   const updatePlaybackProgress = useDreamyStore((s) => s.updatePlaybackProgress);
   const openModal = useDreamyStore((s) => s.openModal);
   const cyclePlaybackRate = useDreamyStore((s) => s.cyclePlaybackRate);
+  const toggleAutoPlayNext = useDreamyStore((s) => s.toggleAutoPlayNext);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<Array<HTMLElement | null>>([]);
@@ -224,6 +225,20 @@ export function SeriesPlayerView() {
 
   const currentEpisodeUnlocked = isEpisodeUnlocked(currentEpisode, unlockedEpisodeIds);
 
+  // 다음 화 자동 전환 3초 카운트다운 — 마지막 3초에만 필을 노출한다.
+  const nextEpisodeIndex = player.episodeIndex + 1;
+  const hasNextEpisode = nextEpisodeIndex < series.episodeIds.length;
+  const remainingSec = Math.ceil(currentEpisode.durationSec - player.currentTimeSec);
+  const autoNextCountdownSec =
+    currentEpisodeUnlocked &&
+    preferences.autoPlayNext &&
+    player.playbackStatus === 'PLAYING' &&
+    hasNextEpisode &&
+    remainingSec >= 1 &&
+    remainingSec <= 3
+      ? remainingSec
+      : null;
+
   return (
     <div className="relative h-full w-full overflow-hidden bg-black" data-screen="SCR_PLAYER">
       {/* 세로 스냅 회차 컨테이너 */}
@@ -339,6 +354,28 @@ export function SeriesPlayerView() {
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
+            aria-pressed={preferences.autoPlayNext}
+            aria-label={t(preferences.autoPlayNext ? 'player.auto_next_on' : 'player.auto_next_off')}
+            onClick={(event) => {
+              event.stopPropagation();
+              toggleAutoPlayNext();
+            }}
+            onPointerDown={(event) => {
+              event.stopPropagation();
+            }}
+            className={[
+              'inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-semibold backdrop-blur-xs transition-transform duration-150 active:scale-95',
+              preferences.autoPlayNext
+                ? 'border-rose-400/50 bg-rose-500/20 text-rose-100'
+                : 'border-white/20 bg-black/35 text-white/65',
+            ].join(' ')}
+          >
+            <Repeat className="h-3 w-3" strokeWidth={2.2} />
+            {t(preferences.autoPlayNext ? 'player.auto_next_on' : 'player.auto_next_off')}
+          </button>
+
+          <button
+            type="button"
             aria-label={t('player.rate_label', { rate: preferences.playbackRate })}
             onClick={(event) => {
               event.stopPropagation();
@@ -350,6 +387,27 @@ export function SeriesPlayerView() {
           </button>
         </div>
       </header>
+
+      {/* 다음 화 자동 전환 카운트다운 필 — 클릭 시 즉시 다음 화로 이동 */}
+      {autoNextCountdownSec !== null && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            goToEpisodeIndex(nextEpisodeIndex);
+          }}
+          onPointerDown={(event) => {
+            event.stopPropagation();
+          }}
+          className="absolute bottom-[6.25rem] left-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] backdrop-blur-md transition-transform duration-150 active:scale-95"
+        >
+          <span className="relative flex h-1.5 w-1.5 items-center justify-center">
+            <span className="absolute h-1.5 w-1.5 animate-ping rounded-full bg-rose-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+          </span>
+          {t('player.auto_next_countdown', { sec: autoNextCountdownSec })}
+        </button>
+      )}
 
       {/* 하단 진행률 스크러버 & 회차 바 */}
       <div className="absolute inset-x-0 bottom-0 z-20 px-4 pb-5 pt-6 bg-gradient-to-t from-black/85 via-black/45 to-transparent">

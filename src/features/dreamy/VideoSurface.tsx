@@ -1,14 +1,26 @@
 // VideoSurface — 단일 활성 비디오 불변식을 따르는 재생 표면
 // 실제 <video> 재생 + 로드 실패 시 폴백 타이머 재생 + 시네마 자막 오버레이
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Film, Play } from 'lucide-react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
+import { Film, Heart, Play, Volume2 } from 'lucide-react';
 import type { Episode, Series } from '@/contracts/schema';
-import { getActiveSubtitleText } from '@/contracts/rules';
+import { getActiveSceneShot, getActiveSubtitleText } from '@/contracts/rules';
+import { cinematicAudio } from '@/core/audio/cinematicAudio';
 import { t } from '@/core/data/catalogLoader';
 import { useDreamyStore } from '@/store/useDreamyStore';
 
 /** 폴백 타이머 재생 주기 (ms) */
 const FALLBACK_TICK_MS = 250;
+/** 더블탭 판정 시간 창 (ms) — 이 시간 안의 두 번째 탭은 단일 탭 동작을 취소한다 */
+const DOUBLE_TAP_WINDOW_MS = 230;
+/** 하트 버스트 표시 시간 (ms) — CSS 애니메이션 길이와 동일 */
+const HEART_BURST_MS = 750;
+
+interface HeartBurst {
+  id: number;
+  x: number;
+  y: number;
+}
 
 export interface VideoSurfaceProps {
   episode: Episode;
@@ -42,15 +54,26 @@ export function VideoSurface({
   const playbackRate = useDreamyStore((s) => s.preferences.playbackRate);
   const setMuted = useDreamyStore((s) => s.setMuted);
   const setFallbackTimerMode = useDreamyStore((s) => s.setFallbackTimerMode);
+  const likeEpisodeIfNotLiked = useDreamyStore((s) => s.likeEpisodeIfNotLiked);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const timeRef = useRef<number>(Math.max(0, initialTimeSec));
   const initialTimeRef = useRef<number>(Math.max(0, initialTimeSec));
   const appliedInitialEpisodeRef = useRef<string | null>(null);
   const lastSeekRequestRef = useRef<number | null>(null);
+  /** 마지막 단일 탭 시각 (더블탭 판정용) */
+  const lastTapAtRef = useRef<number>(0);
+  /** 더블탭 대기 중인 단일 탭 타이머 */
+  const singleTapTimerRef = useRef<number | null>(null);
+  /** 하트 버스트 제거 타이머 모음 (언마운트 시 일괄 정리) */
+  const heartBurstTimersRef = useRef<number[]>([]);
+  const heartBurstSeqRef = useRef<number>(0);
+  /** 이 표면이 실제로 앰비언트 OST를 켰는지 (남의 OST를 끄지 않기 위한 가드) */
+  const ambientOwnerRef = useRef<string | null>(null);
 
   const [localTimeSec, setLocalTimeSec] = useState<number>(Math.max(0, initialTimeSec));
   const [fallbackMode, setFallbackMode] = useState<boolean>(episode.videoUrl.trim().length === 0);
+  const [heartBursts, setHeartBursts] = useState<HeartBurst[]>([]);
 
   // initialTimeSec 최신값 보관 (episode 전환 시점에 정확히 읽기 위함)
   useEffect(() => {
@@ -259,7 +282,92 @@ export function VideoSurface({
     };
   }, [fallbackMode, isActive, playbackRate, episode.durationSec, loop, onTimeUpdate, onEnded]);
 
+  // ── 장르별 시네마틱 OST 앰비언트 ──
+  // 활성 표면 + 소리가 켜진 폴백 시네마 씬에서만 재생하고, 그 외에는 즉시 정지한다.
+  const primaryGenreId = series.genreIds[0] ?? 'romance';
+
+  useEffect(() => {
+    if (!(isActive && !isMuted && fallbackMode)) return undefined;
+    cinematicAudio.startAmbient(episode.id, primaryGenreId);
+    ambientOwnerRef.current = episode.id;
+    return () => {
+      if (ambientOwnerRef.current === episode.id) {
+        ambientOwnerRef.current = null;
+        cinematicAudio.stopAmbient();
+      }
+    };
+  }, [isActive, isMuted, fallbackMode, episode.id, primaryGenreId]);
+
+  // ── 더블탭 하트 버스트 ──
+  const clearSingleTapTimer = useCallback(() => {
+    if (singleTapTimerRef.current !== null) {
+      window.clearTimeout(singleTapTimerRef.current);
+      singleTapTimerRef.current = null;
+    }
+  }, []);
+
+  const spawnHeartBurst = useCallback((x: number, y: number) => {
+    heartBurstSeqRef.current += 1;
+    const burstId = heartBurstSeqRef.current;
+    setHeartBursts((prev) => [...prev, { id: burstId, x, y }]);
+
+    const timerId = window.setTimeout(() => {
+      heartBurstTimersRef.current = heartBurstTimersRef.current.filter((item) => item !== timerId);
+      setHeartBursts((prev) => prev.filter((burst) => burst.id !== burstId));
+    }, HEART_BURST_MS);
+    heartBurstTimersRef.current.push(timerId);
+  }, []);
+
+  const handleSurfaceClick = useCallback(
+    (event: ReactMouseEvent<HTMLDivElement>) => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const now = Date.now();
+      const isDoubleTap = now - lastTapAtRef.current <= DOUBLE_TAP_WINDOW_MS;
+
+      if (isDoubleTap) {
+        // 더블탭: 대기 중인 단일 탭(일시정지)을 취소하고 좋아요 연출만 실행한다.
+        lastTapAtRef.current = 0;
+        clearSingleTapTimer();
+        likeEpisodeIfNotLiked(episode.id);
+        cinematicAudio.playHeartPopSfx(isMuted);
+        spawnHeartBurst(x, y);
+        return;
+      }
+
+      lastTapAtRef.current = now;
+      clearSingleTapTimer();
+      singleTapTimerRef.current = window.setTimeout(() => {
+        singleTapTimerRef.current = null;
+        onTapSurface?.();
+      }, DOUBLE_TAP_WINDOW_MS);
+    },
+    [clearSingleTapTimer, episode.id, isMuted, likeEpisodeIfNotLiked, onTapSurface, spawnHeartBurst],
+  );
+
+  // 언마운트 시 대기 중인 타이머를 모두 정리한다.
+  useEffect(
+    () => () => {
+      clearSingleTapTimer();
+      for (const timerId of heartBurstTimersRef.current) {
+        window.clearTimeout(timerId);
+      }
+      heartBurstTimersRef.current = [];
+    },
+    [clearSingleTapTimer],
+  );
+
   const subtitleText = getActiveSubtitleText(episode, localTimeSec);
+
+  // 3-Beat 시네마틱 카메라 컷: 자막 큐가 알려주는 샷 크기에 따라 프레이밍을 바꾼다.
+  const sceneShot = getActiveSceneShot(episode, localTimeSec);
+  const sceneShotClass =
+    sceneShot === 'dramatic'
+      ? 'scale-[1.15] -translate-y-[3.5%]'
+      : sceneShot === 'closeup'
+        ? 'scale-[1.09] -translate-y-[2%]'
+        : 'scale-100 translate-y-0';
 
   // 폴백 시네마 씬 모드의 배경 포스터 (회차 포스터 우선, 없으면 시리즈 포스터)
   const posterSrc = episode.posterUrl || series.posterUrl;
@@ -267,7 +375,7 @@ export function VideoSurface({
   return (
     <div
       className="relative h-full w-full overflow-hidden bg-black"
-      onClick={onTapSurface}
+      onClick={handleSurfaceClick}
       data-episode-surface={episode.id}
     >
       <video
@@ -293,9 +401,10 @@ export function VideoSurface({
       {/* 폴백 시네마 씬 모드 — 포스터 Ken Burns 재생 */}
       {fallbackMode && (
         <div
-          className="absolute inset-0 overflow-hidden"
+          className={`absolute inset-0 overflow-hidden transition-transform duration-1000 ease-out ${sceneShotClass}`}
           style={{ backgroundImage: series.posterGradient }}
           data-fallback-mode="true"
+          data-scene-shot={sceneShot}
         >
           {posterSrc ? (
             <img
@@ -310,10 +419,20 @@ export function VideoSurface({
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
 
           {/* 얼굴을 가리지 않는 소형 폴백 필 — 헤더 아래 좌상단 */}
-          <span className="absolute top-14 left-4 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[9px] font-medium tracking-tight text-white/70 backdrop-blur-xs">
-            <Film className="h-2.5 w-2.5" strokeWidth={2} />
-            {t('player.fallback_badge')}
-          </span>
+          <div className="absolute top-14 left-4 flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[9px] font-medium tracking-tight text-white/70 backdrop-blur-xs">
+              <Film className="h-2.5 w-2.5" strokeWidth={2} />
+              {t('player.fallback_badge')}
+            </span>
+
+            {/* 재생 중 + 소리 켜짐에서만: 장르 OST가 살아있음을 알리는 초소형 배지 */}
+            {isActive && !isMuted && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/35 bg-rose-500/25 px-1.5 py-0.5 text-[9px] font-semibold tracking-tight text-rose-100 backdrop-blur-xs">
+                <Volume2 className="h-2.5 w-2.5" strokeWidth={2.2} />
+                {t('player.sound_ost_active')}
+              </span>
+            )}
+          </div>
         </div>
       )}
 
@@ -327,6 +446,16 @@ export function VideoSurface({
           </p>
         </div>
       )}
+
+      {/* 더블탭 하트 버스트 (탭 좌표 기준, 750ms 후 자동 제거) */}
+      {heartBursts.map((burst) => (
+        <Heart
+          key={burst.id}
+          className="pointer-events-none absolute z-30 h-20 w-20 text-rose-500 fill-rose-500 drop-shadow-[0_6px_24px_rgba(244,63,94,0.65)] animate-dreamy-heart-burst"
+          style={{ left: burst.x, top: burst.y }}
+          strokeWidth={0}
+        />
+      ))}
 
       {/* 중앙 일시정지 배지 */}
       {showPausedIndicator && (

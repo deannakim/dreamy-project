@@ -43,3 +43,15 @@
 .kenburns-paused {
   animation-play-state: paused;
 }
+
+/* 더블탭 하트 버스트 — 재생 표면 더블탭 좋아요 연출 */
+@keyframes dreamy-heart-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(-8deg); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(4deg); }
+  70% { opacity: 0.95; transform: translate(-50%, -80%) scale(1.0); }
+  100% { opacity: 0; transform: translate(-50%, -125%) scale(1.35); }
+}
+
+.animate-dreamy-heart-burst {
+  animation: dreamy-heart-burst 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
