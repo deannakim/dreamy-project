@@ -200,12 +200,12 @@ export function DiscoverView() {
                 style={{ backgroundImage: featuredSeries.posterGradient }}
                 aria-hidden="true"
               />
-              {/* 포스터 원본 — 얼굴이 살아나도록 상단 기준으로 프레이밍 */}
+              {/* 포스터 원본 — 세로 포스터 속 얼굴이 가로형 히어로 우측 중앙에 오도록 프레이밍 */}
               {featuredSeries.posterUrl ? (
                 <img
                   src={featuredSeries.posterUrl}
                   alt={featuredSeries.title}
-                  className="absolute inset-0 h-full w-full object-cover object-top"
+                  className="absolute inset-0 h-full w-full object-cover object-[50%_28%]"
                 />
               ) : null}
               {/* 좌→우 다크 시네마 스크림 — 좌측 텍스트 가독성 확보 */}

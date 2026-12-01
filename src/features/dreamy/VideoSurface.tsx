@@ -417,22 +417,24 @@ export function VideoSurface({
           {/* 은은한 상·하단 시네마 스크림 (중앙 인물 얼굴부는 맑게 유지) */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/45 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
+        </div>
+      )}
 
-          {/* 얼굴을 가리지 않는 소형 폴백 필 — 헤더 아래 좌상단 */}
-          <div className="absolute top-14 left-4 flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[9px] font-medium tracking-tight text-white/70 backdrop-blur-xs">
-              <Film className="h-2.5 w-2.5" strokeWidth={2} />
-              {t('player.fallback_badge')}
+      {/* 얼굴을 가리지 않는 소형 폴백 필 — 카메라 줌 래퍼 바깥에 두어 줌인돼도 위치 고정 */}
+      {fallbackMode && (
+        <div className="pointer-events-none absolute top-14 left-4 z-10 flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[9px] font-medium tracking-tight text-white/70 backdrop-blur-xs">
+            <Film className="h-2.5 w-2.5" strokeWidth={2} />
+            {t('player.fallback_badge')}
+          </span>
+
+          {/* 재생 중 + 소리 켜짐에서만: 장르 OST가 살아있음을 알리는 초소형 배지 */}
+          {isActive && !isMuted && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/35 bg-rose-500/25 px-1.5 py-0.5 text-[9px] font-semibold tracking-tight text-rose-100 backdrop-blur-xs">
+              <Volume2 className="h-2.5 w-2.5" strokeWidth={2.2} />
+              {t('player.sound_ost_active')}
             </span>
-
-            {/* 재생 중 + 소리 켜짐에서만: 장르 OST가 살아있음을 알리는 초소형 배지 */}
-            {isActive && !isMuted && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/35 bg-rose-500/25 px-1.5 py-0.5 text-[9px] font-semibold tracking-tight text-rose-100 backdrop-blur-xs">
-                <Volume2 className="h-2.5 w-2.5" strokeWidth={2.2} />
-                {t('player.sound_ost_active')}
-              </span>
-            )}
-          </div>
+          )}
         </div>
       )}
 
