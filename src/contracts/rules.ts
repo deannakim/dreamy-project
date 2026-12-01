@@ -10,6 +10,7 @@ import type {
   PersistedUserState,
   DreamyState,
   PlaybackRate,
+  SceneShot,
   Series,
   SeriesId,
   WatchHistoryEntry,
@@ -257,6 +258,20 @@ export function getActiveSubtitleText(episode: Episode, currentTimeSec: number):
     (item) => currentTimeSec >= item.startSec && currentTimeSec <= item.endSec,
   );
   return cue ? cue.text : null;
+}
+
+export function getActiveSceneShot(episode: Episode, currentTimeSec: number): SceneShot {
+  const idx = episode.subtitles.findIndex(
+    (item) => currentTimeSec >= item.startSec && currentTimeSec <= item.endSec,
+  );
+  if (idx >= 0) {
+    const explicit = episode.subtitles[idx]?.sceneShot;
+    if (explicit) return explicit;
+    if (idx === 0) return 'wide';
+    if (idx === 1) return 'closeup';
+    return 'dramatic';
+  }
+  return 'wide';
 }
 
 export function getNextPlaybackRate(current: PlaybackRate): PlaybackRate {

@@ -8,6 +8,7 @@ export type GenreId = 'romance' | 'revenge' | 'thriller' | 'family';
 export type DiscoverSort = 'all' | 'trending';
 export type PlaybackStatus = 'IDLE' | 'PLAYING' | 'PAUSED' | 'LOCKED' | 'ENDED_SERIES';
 export type PlaybackRate = 1 | 1.25 | 1.5 | 2;
+export type SceneShot = 'wide' | 'closeup' | 'dramatic';
 
 export type SeriesId = string;
 export type EpisodeId = string;
@@ -18,6 +19,7 @@ export interface SubtitleCue {
   startSec: number;
   endSec: number;
   text: string;
+  sceneShot?: SceneShot;
 }
 
 export interface Episode {

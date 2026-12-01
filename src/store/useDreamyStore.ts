@@ -54,11 +54,13 @@ export interface DreamyActions {
   startRewardAd: () => void;
   claimDailyBonus: () => boolean;
   toggleLikeEpisode: (episodeId: EpisodeId) => void;
+  likeEpisodeIfNotLiked: (episodeId: EpisodeId) => void;
   toggleBookmarkSeries: (seriesId: SeriesId) => void;
   addComment: (episodeId: EpisodeId, rawBody: string) => boolean;
   toggleMute: () => void;
   setMuted: (muted: boolean) => void;
   cyclePlaybackRate: () => void;
+  toggleAutoPlayNext: () => void;
   setDiscoverSort: (sort: DiscoverSort) => void;
   setDiscoverGenre: (genre: GenreId | 'ALL') => void;
   setDiscoverSearchQuery: (query: string) => void;
@@ -582,6 +584,13 @@ export const useDreamyStore = create<DreamyStore>((set, get) => ({
     savePersistedState(extractPersisted(get()));
   },
 
+  likeEpisodeIfNotLiked: (episodeId) => {
+    if (!catalog.episodesById[episodeId]) return;
+    if (get().likedEpisodeIds.includes(episodeId)) return;
+    set((s) => ({ likedEpisodeIds: [...s.likedEpisodeIds, episodeId] }));
+    savePersistedState(extractPersisted(get()));
+  },
+
   toggleBookmarkSeries: (seriesId) => {
     if (!catalog.seriesById[seriesId]) return;
     const wasBookmarked = get().bookmarkedSeriesIds.includes(seriesId);
@@ -640,6 +649,16 @@ export const useDreamyStore = create<DreamyStore>((set, get) => ({
       preferences: {
         ...s.preferences,
         playbackRate: getNextPlaybackRate(s.preferences.playbackRate),
+      },
+    }));
+    savePersistedState(extractPersisted(get()));
+  },
+
+  toggleAutoPlayNext: () => {
+    set((s) => ({
+      preferences: {
+        ...s.preferences,
+        autoPlayNext: !s.preferences.autoPlayNext,
       },
     }));
     savePersistedState(extractPersisted(get()));
