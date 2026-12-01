@@ -125,6 +125,47 @@ export function isEpisodeUnlocked(
   return episode.isFree || unlockedEpisodeIds.includes(episode.id);
 }
 
+export interface SequentialUnlockPlan {
+  targetEpisode: Episode;
+  requiredEpisodes: Episode[];
+  totalCostCoins: number;
+  isBundle: boolean;
+}
+
+/**
+ * 순차 해금 규칙 (Sequential Unlock Rule):
+ * 특정 잠긴 회차 N을 보려면, 1화~N화 사이의 모든 미해금 회차를 함께 해금해야 한다.
+ */
+export function getSequentialUnlockPlan(
+  episodeId: EpisodeId,
+  unlockedEpisodeIds: readonly EpisodeId[],
+  catalog: CatalogData,
+): SequentialUnlockPlan | null {
+  const targetEpisode = catalog.episodesById[episodeId];
+  if (!targetEpisode) return null;
+  const series = catalog.seriesById[targetEpisode.seriesId];
+  if (!series) return null;
+
+  const targetIndex = series.episodeIds.indexOf(episodeId);
+  if (targetIndex < 0) return null;
+
+  const requiredEpisodes: Episode[] = [];
+  for (let i = 0; i <= targetIndex; i += 1) {
+    const ep = catalog.episodesById[series.episodeIds[i]];
+    if (ep && !isEpisodeUnlocked(ep, unlockedEpisodeIds)) {
+      requiredEpisodes.push(ep);
+    }
+  }
+
+  const totalCostCoins = requiredEpisodes.reduce((sum, ep) => sum + ep.unlockCostCoins, 0);
+  return {
+    targetEpisode,
+    requiredEpisodes,
+    totalCostCoins,
+    isBundle: requiredEpisodes.length > 1,
+  };
+}
+
 /**
  * 단일 활성 비디오 불변식 (Single Active Video Invariant):
  * 앱 전체 DOM에서 동시에 재생 가능한 EpisodeId는 항상 최대 1개다.

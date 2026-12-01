@@ -3,8 +3,13 @@
 // 단일 활성 비디오 불변식: 활성 회차는 getActiveVideoId 로만 계산한다.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ListVideo, Lock, Repeat, RotateCcw, Sparkles } from 'lucide-react';
-import type { Episode, Series } from '@/contracts/schema';
-import { formatTimeSec, getActiveVideoId, isEpisodeUnlocked } from '@/contracts/rules';
+import type { Episode, EpisodeId, Series } from '@/contracts/schema';
+import {
+  formatTimeSec,
+  getActiveVideoId,
+  getSequentialUnlockPlan,
+  isEpisodeUnlocked,
+} from '@/contracts/rules';
 import { catalog, t } from '@/core/data/catalogLoader';
 import { useDreamyStore } from '@/store/useDreamyStore';
 import { RightActionRail } from '@/features/dreamy/RightActionRail';
@@ -18,11 +23,24 @@ const PROGRAMMATIC_GUARD_MS = 200;
 interface LockedEpisodeCoverProps {
   series: Series;
   episode: Episode;
+  unlockedEpisodeIds: readonly EpisodeId[];
   onUnlock: () => void;
 }
 
 /** 잠긴 회차 커버: 포스터 그라디언트 + 어두운 블러 카드 + 해금 CTA */
-function LockedEpisodeCover({ series, episode, onUnlock }: LockedEpisodeCoverProps) {
+function LockedEpisodeCover({
+  series,
+  episode,
+  unlockedEpisodeIds,
+  onUnlock,
+}: LockedEpisodeCoverProps) {
+  // 순차 해금 규칙: 대상 회차까지의 미해금 회차를 함께 계산한다.
+  const plan = getSequentialUnlockPlan(episode.id, unlockedEpisodeIds, catalog);
+  const requiredEpisodes = plan?.requiredEpisodes ?? [];
+  const isBundle = plan?.isBundle === true && requiredEpisodes.length > 1;
+  const firstRequired = requiredEpisodes[0];
+  const lastRequired = requiredEpisodes[requiredEpisodes.length - 1];
+
   return (
     <div
       className="relative h-full w-full overflow-hidden"
@@ -49,7 +67,14 @@ function LockedEpisodeCover({ series, episode, onUnlock }: LockedEpisodeCoverPro
             {t('player.locked_title', { num: episode.episodeNumber })}
           </p>
           <p className="mt-1.5 text-[12px] leading-relaxed text-white/70">
-            {t('player.locked_desc', { coins: episode.unlockCostCoins })}
+            {isBundle && firstRequired && lastRequired
+              ? t('player.locked_bundle_desc', {
+                  from: firstRequired.episodeNumber,
+                  to: lastRequired.episodeNumber,
+                  count: requiredEpisodes.length,
+                  coins: plan?.totalCostCoins ?? episode.unlockCostCoins,
+                })
+              : t('player.locked_desc', { coins: episode.unlockCostCoins })}
           </p>
 
           <button
@@ -282,6 +307,7 @@ export function SeriesPlayerView() {
                 <LockedEpisodeCover
                   series={series}
                   episode={episode}
+                  unlockedEpisodeIds={unlockedEpisodeIds}
                   onUnlock={() => {
                     openModal('MOD_UNLOCK', { seriesId: series.id, episodeId: episode.id });
                   }}

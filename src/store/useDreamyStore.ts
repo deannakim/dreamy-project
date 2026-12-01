@@ -23,6 +23,7 @@ import {
 } from '@/contracts/stateMachine';
 import {
   getNextPlaybackRate,
+  getSequentialUnlockPlan,
   getTodayDateString,
   isEpisodeCompletedByProgress,
   isEpisodeUnlocked,
@@ -493,34 +494,44 @@ export const useDreamyStore = create<DreamyStore>((set, get) => ({
 
   unlockEpisodeWithCoins: (episodeId) => {
     const state = get();
-    const episode = catalog.episodesById[episodeId];
-    if (!episode) return false;
-    const series = catalog.seriesById[episode.seriesId];
+    const plan = getSequentialUnlockPlan(episodeId, state.unlockedEpisodeIds, catalog);
+    if (!plan) return false;
+    const { targetEpisode, requiredEpisodes, totalCostCoins, isBundle } = plan;
+    const series = catalog.seriesById[targetEpisode.seriesId];
     if (!series) return false;
 
     const targetIndex = series.episodeIds.indexOf(episodeId);
     if (targetIndex < 0) return false;
 
     // 이미 해금된 회차는 중복 차감 없이 즉시 재생
-    if (isEpisodeUnlocked(episode, state.unlockedEpisodeIds)) {
+    if (requiredEpisodes.length === 0) {
       get().openSeriesPlayer(series.id, targetIndex);
       return true;
     }
 
-    if (state.wallet.coins < episode.unlockCostCoins) {
+    if (state.wallet.coins < totalCostCoins) {
       return false;
     }
 
-    const nextCoins = state.wallet.coins - episode.unlockCostCoins;
-    const nextUnlocked = [...state.unlockedEpisodeIds, episodeId];
+    const nextCoins = state.wallet.coins - totalCostCoins;
+    const unlockedSet = new Set(state.unlockedEpisodeIds);
+    for (const ep of requiredEpisodes) {
+      unlockedSet.add(ep.id);
+    }
     set({
       wallet: { ...state.wallet, coins: nextCoins },
-      unlockedEpisodeIds: nextUnlocked,
+      unlockedEpisodeIds: Array.from(unlockedSet),
     });
     savePersistedState(extractPersisted(get()));
 
     get().openSeriesPlayer(series.id, targetIndex);
-    get().showToast('toast.unlocked', { num: episode.episodeNumber });
+    if (isBundle) {
+      const from = requiredEpisodes[0].episodeNumber;
+      const to = requiredEpisodes[requiredEpisodes.length - 1].episodeNumber;
+      get().showToast('toast.unlocked_bundle', { from, to, count: requiredEpisodes.length });
+    } else {
+      get().showToast('toast.unlocked', { num: targetEpisode.episodeNumber });
+    }
     return true;
   },
 

@@ -7,6 +7,7 @@ import {
   filterDiscoverSeries,
   getActiveVideoId,
   getEpisodeLikeCount,
+  getSequentialUnlockPlan,
   isEpisodeUnlocked,
   parsePersistedState,
   resolveResumePosition,
@@ -47,6 +48,29 @@ const ep4 = catalog.episodesById['ser_01_ep_04'];
 assert.equal(isEpisodeUnlocked(ep3, []), true);
 assert.equal(isEpisodeUnlocked(ep4, []), false);
 assert.equal(isEpisodeUnlocked(ep4, ['ser_01_ep_04']), true);
+
+// 2b. Sequential unlock plan (no finale skipping)
+const planEp4 = getSequentialUnlockPlan('ser_01_ep_04', [], catalog)!;
+assert.equal(planEp4.isBundle, false);
+assert.equal(planEp4.totalCostCoins, 20);
+assert.deepEqual(planEp4.requiredEpisodes.map((e) => e.id), ['ser_01_ep_04']);
+
+const planEp6All = getSequentialUnlockPlan('ser_01_ep_06', [], catalog)!;
+assert.equal(planEp6All.isBundle, true);
+assert.equal(planEp6All.totalCostCoins, 60);
+assert.deepEqual(planEp6All.requiredEpisodes.map((e) => e.id), [
+  'ser_01_ep_04',
+  'ser_01_ep_05',
+  'ser_01_ep_06',
+]);
+
+const planEp6Partial = getSequentialUnlockPlan('ser_01_ep_06', ['ser_01_ep_04'], catalog)!;
+assert.equal(planEp6Partial.isBundle, true);
+assert.equal(planEp6Partial.totalCostCoins, 40);
+assert.deepEqual(planEp6Partial.requiredEpisodes.map((e) => e.id), [
+  'ser_01_ep_05',
+  'ser_01_ep_06',
+]);
 
 // 3. Single Active Video invariant
 assert.equal(

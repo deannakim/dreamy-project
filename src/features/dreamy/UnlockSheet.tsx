@@ -2,6 +2,7 @@
 // 해금 판정/차감은 스토어 액션(unlockEpisodeWithCoins)에만 맡기고, 화면은 비교·안내만 담당한다.
 import { Coins, Lock, Sparkles } from 'lucide-react';
 import type { Episode, Series } from '@/contracts/schema';
+import { getSequentialUnlockPlan } from '@/contracts/rules';
 import { REWARD_AD_COINS } from '@/contracts/stateMachine';
 import { catalog, t } from '@/core/data/catalogLoader';
 import { BottomSheet } from '@/core/ui/BottomSheet';
@@ -36,6 +37,7 @@ export function UnlockSheet() {
   const modalContextEpisodeId = useDreamyStore((s) => s.modalContextEpisodeId);
   const player = useDreamyStore((s) => s.player);
   const wallet = useDreamyStore((s) => s.wallet);
+  const unlockedEpisodeIds = useDreamyStore((s) => s.unlockedEpisodeIds);
   const rewardAdCountdownSec = useDreamyStore((s) => s.rewardAdCountdownSec);
   const closeModal = useDreamyStore((s) => s.closeModal);
   const unlockEpisodeWithCoins = useDreamyStore((s) => s.unlockEpisodeWithCoins);
@@ -47,7 +49,15 @@ export function UnlockSheet() {
   const episode: Episode | undefined = episodeId ? catalog.episodesById[episodeId] : undefined;
   const series: Series | undefined = episode ? catalog.seriesById[episode.seriesId] : undefined;
 
-  const hasEnoughCoins = episode ? wallet.coins >= episode.unlockCostCoins : false;
+  // 순차 해금 규칙: 대상 회차까지의 미해금 회차를 함께 계산한다.
+  const plan = episodeId ? getSequentialUnlockPlan(episodeId, unlockedEpisodeIds, catalog) : null;
+  const requiredCoins = plan ? plan.totalCostCoins : (episode?.unlockCostCoins ?? 0);
+  const hasEnoughCoins = episode ? wallet.coins >= requiredCoins : false;
+
+  const requiredEpisodes = plan?.requiredEpisodes ?? [];
+  const isBundle = plan?.isBundle === true && requiredEpisodes.length > 1;
+  const firstReq = requiredEpisodes[0];
+  const lastReq = requiredEpisodes[requiredEpisodes.length - 1];
   const isAdRunning = rewardAdCountdownSec !== null;
 
   return (
@@ -92,11 +102,29 @@ export function UnlockSheet() {
             </div>
           </div>
 
+          {/* 순차 해금 안내 */}
+          {isBundle && firstReq && lastReq ? (
+            <div
+              role="status"
+              className="mt-4 flex items-start gap-2 rounded-xl border border-rose-400/25 bg-rose-500/10 px-3 py-2.5 text-rose-100/90"
+            >
+              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
+              <p className="text-[11.5px] leading-relaxed">
+                {t('unlock.sequential_notice', {
+                  num: episode.episodeNumber,
+                  from: firstReq.episodeNumber,
+                  to: lastReq.episodeNumber,
+                  count: requiredEpisodes.length,
+                })}
+              </p>
+            </div>
+          ) : null}
+
           {/* 코인 비교 카드 */}
           <div className="mt-4 divide-y divide-white/8 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-1.5">
             <CoinRow
               label={t('unlock.cost_label')}
-              value={t('library.coins_unit', { coins: episode.unlockCostCoins })}
+              value={t('library.coins_unit', { coins: requiredCoins })}
               isShort={!hasEnoughCoins}
             />
             <CoinRow
@@ -136,8 +164,38 @@ export function UnlockSheet() {
             ].join(' ')}
           >
             <Lock className="h-3.5 w-3.5" strokeWidth={2.6} />
-            {t('unlock.confirm_button', { coins: episode.unlockCostCoins })}
+            {isBundle && firstReq && lastReq
+              ? t('unlock.confirm_bundle_button', {
+                  from: firstReq.episodeNumber,
+                  to: lastReq.episodeNumber,
+                  coins: requiredCoins,
+                })
+              : t('unlock.confirm_button', { coins: requiredCoins })}
           </button>
+
+          {/* 보조: 가장 앞선 미해금 회차만 단건 해금 */}
+          {isBundle && firstReq ? (
+            <button
+              type="button"
+              onClick={() => {
+                unlockEpisodeWithCoins(firstReq.id);
+              }}
+              disabled={wallet.coins < firstReq.unlockCostCoins}
+              className={[
+                'mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5',
+                'text-[12.5px] font-semibold transition-transform duration-150 active:scale-[0.98]',
+                'outline-none focus-visible:ring-2 focus-visible:ring-rose-300/50',
+                wallet.coins >= firstReq.unlockCostCoins
+                  ? 'border-white/18 bg-white/[0.06] text-white/85'
+                  : 'cursor-not-allowed border-white/10 bg-white/[0.03] text-white/35',
+              ].join(' ')}
+            >
+              {t('unlock.unlock_next_single', {
+                num: firstReq.episodeNumber,
+                coins: firstReq.unlockCostCoins,
+              })}
+            </button>
+          ) : null}
 
           {/* 무료 광고 보상 버튼 */}
           <button
