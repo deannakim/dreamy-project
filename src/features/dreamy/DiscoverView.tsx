@@ -1,7 +1,7 @@
 // DiscoverView — SCR_DISCOVER: 탐색 허브 (검색 · 정렬 · 장르 필터 · 포스터 그리드)
 // 결과 목록은 항상 계약 함수 filterDiscoverSeries(catalog, discover)로만 만든다.
 import { useMemo } from 'react';
-import { Bookmark, Flame, RotateCcw, Search, X } from 'lucide-react';
+import { Bookmark, Flame, Play, RotateCcw, Search, X } from 'lucide-react';
 import type { DiscoverSort, GenreId, Series } from '@/contracts/schema';
 import { filterDiscoverSeries } from '@/contracts/rules';
 import { catalog, t } from '@/core/data/catalogLoader';
@@ -95,6 +95,10 @@ export function DiscoverView() {
   const genreList = useMemo(() => Object.values(catalog.genres), []);
   const hasQuery = discover.searchQuery.length > 0;
 
+  // 검색어·장르 필터가 걸리지 않은 기본 탐색 상태에서만 최상단 1편을 스포트라이트로 노출한다.
+  const isDefaultExplore = discover.searchQuery.trim() === '' && discover.selectedGenre === 'ALL';
+  const featuredSeries = isDefaultExplore && results.length > 0 ? results[0] : null;
+
   return (
     <div className="h-full overflow-y-auto no-scrollbar pb-6">
       <header className="sticky top-0 z-10 border-b border-white/5 bg-[#09090d]/95 px-4 pt-4 pb-3 backdrop-blur-md">
@@ -187,16 +191,62 @@ export function DiscoverView() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 px-4 pt-4">
-          {results.map((series) => (
-            <PosterCard
-              key={series.id}
-              series={series}
-              isBookmarked={bookmarkedSeriesIds.includes(series.id)}
-              onOpen={openSeriesPlayer}
-            />
-          ))}
-        </div>
+        <>
+          {/* 추천 히어로 스포트라이트 — 기본 탐색 상태에서만 1개 노출 */}
+          {featuredSeries ? (
+            <div className="relative mx-4 mt-4 h-44 overflow-hidden rounded-2xl border border-white/10 shadow-xl">
+              <div
+                className="absolute inset-0"
+                style={{ backgroundImage: featuredSeries.posterGradient }}
+                aria-hidden="true"
+              />
+              {/* 포스터 원본 — 얼굴이 살아나도록 상단 기준으로 프레이밍 */}
+              {featuredSeries.posterUrl ? (
+                <img
+                  src={featuredSeries.posterUrl}
+                  alt={featuredSeries.title}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+              ) : null}
+              {/* 좌→우 다크 시네마 스크림 — 좌측 텍스트 가독성 확보 */}
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/15"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 flex h-full max-w-[78%] flex-col justify-between p-4">
+                <span className="inline-flex w-fit items-center gap-1 rounded-full bg-rose-500/90 px-2 py-0.5 text-[10px] font-bold text-white">
+                  {t('discover.featured_label')}
+                </span>
+                <div>
+                  <h2 className="line-clamp-2 text-[15px] leading-snug font-extrabold text-white">
+                    {featuredSeries.title}
+                  </h2>
+                  <p className="mt-1 line-clamp-1 text-[11px] text-white/75">
+                    {featuredSeries.synopsis}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openSeriesPlayer(featuredSeries.id)}
+                  className="flex w-fit items-center gap-1.5 rounded-full bg-rose-500 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-lg shadow-rose-500/25 transition-transform active:scale-[0.96]"
+                >
+                  <Play className="h-3 w-3 fill-current" />
+                  <span>{t('discover.featured_cta')}</span>
+                </button>
+              </div>
+            </div>
+          ) : null}
+          <div className="grid grid-cols-2 gap-3 px-4 pt-4">
+            {results.map((series) => (
+              <PosterCard
+                key={series.id}
+                series={series}
+                isBookmarked={bookmarkedSeriesIds.includes(series.id)}
+                onOpen={openSeriesPlayer}
+              />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
