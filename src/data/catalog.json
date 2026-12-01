@@ -1,0 +1,1096 @@
+{
+  "genres": {
+    "romance": {
+      "id": "romance",
+      "labelKey": "genre.romance"
+    },
+    "revenge": {
+      "id": "revenge",
+      "labelKey": "genre.revenge"
+    },
+    "thriller": {
+      "id": "thriller",
+      "labelKey": "genre.thriller"
+    },
+    "family": {
+      "id": "family",
+      "labelKey": "genre.family"
+    }
+  },
+  "feedSeriesOrder": [
+    "ser_01",
+    "ser_02",
+    "ser_03",
+    "ser_04"
+  ],
+  "seriesById": {
+    "ser_01": {
+      "id": "ser_01",
+      "title": "계약 결혼 첫날, 대표님이 전남친이었다",
+      "synopsis": "집안의 빚을 갚기 위해 얼굴도 모른 채 서명한 1년 계약 결혼. 혼인신고서를 내민 재벌 후계자는 3년 전 나를 차갑게 떠난 그 남자였다.",
+      "genreIds": [
+        "romance",
+        "revenge"
+      ],
+      "posterUrl": "./posters/ser_01.jpg",
+      "posterGradient": "linear-gradient(160deg, #3b0a2a 0%, #831843 45%, #0f172a 100%)",
+      "badgeKey": "badge.top1",
+      "isTrending": true,
+      "totalEpisodes": 6,
+      "freeEpisodeCount": 3,
+      "viewCountLabel": "148.2만",
+      "episodeIds": [
+        "ser_01_ep_01",
+        "ser_01_ep_02",
+        "ser_01_ep_03",
+        "ser_01_ep_04",
+        "ser_01_ep_05",
+        "ser_01_ep_06"
+      ]
+    },
+    "ser_02": {
+      "id": "ser_02",
+      "title": "새벽 2시, 1304호의 비밀 비밀번호",
+      "synopsis": "고급 레지던스로 이사 온 첫날 밤, 현관 도어락을 누군가 한 번에 누르고 들어오려 한다. 경비실 CCTV 속 인물은 나보다 먼저 여기 살던 실종자였다.",
+      "genreIds": [
+        "thriller"
+      ],
+      "posterUrl": "./posters/ser_02.jpg",
+      "posterGradient": "linear-gradient(160deg, #091326 0%, #1e3a5f 48%, #020617 100%)",
+      "badgeKey": "badge.hot",
+      "isTrending": true,
+      "totalEpisodes": 6,
+      "freeEpisodeCount": 3,
+      "viewCountLabel": "96.4만",
+      "episodeIds": [
+        "ser_02_ep_01",
+        "ser_02_ep_02",
+        "ser_02_ep_03",
+        "ser_02_ep_04",
+        "ser_02_ep_05",
+        "ser_02_ep_06"
+      ]
+    },
+    "ser_03": {
+      "id": "ser_03",
+      "title": "버려진 막내딸, 상속 발표회장을 뒤집다",
+      "synopsis": "친딸이 아니라는 누명으로 10년 전 쫓겨난 서윤. 회장의 유언장 공개 당일, 그녀는 그룹의 최대 지분 위임장을 들고 연회장에 나타난다.",
+      "genreIds": [
+        "revenge",
+        "family"
+      ],
+      "posterUrl": "./posters/ser_03.jpg",
+      "posterGradient": "linear-gradient(160deg, #2e1065 0%, #6d28d9 42%, #09090b 100%)",
+      "badgeKey": "badge.hot",
+      "isTrending": true,
+      "totalEpisodes": 6,
+      "freeEpisodeCount": 3,
+      "viewCountLabel": "112.9만",
+      "episodeIds": [
+        "ser_03_ep_01",
+        "ser_03_ep_02",
+        "ser_03_ep_03",
+        "ser_03_ep_04",
+        "ser_03_ep_05",
+        "ser_03_ep_06"
+      ]
+    },
+    "ser_04": {
+      "id": "ser_04",
+      "title": "시어머니의 숨겨진 유산 통장",
+      "synopsis": "평생 며느리를 구박하던 시어머니가 쓰러진 날, 옷장 깊숙한 곳에서 발견된 건 며느리 이름으로 20년간 매달 입금된 비밀 통장이었다.",
+      "genreIds": [
+        "family",
+        "romance"
+      ],
+      "posterUrl": "./posters/ser_04.jpg",
+      "posterGradient": "linear-gradient(160deg, #422006 0%, #b45309 45%, #111827 100%)",
+      "badgeKey": "badge.new",
+      "isTrending": false,
+      "totalEpisodes": 6,
+      "freeEpisodeCount": 3,
+      "viewCountLabel": "54.1만",
+      "episodeIds": [
+        "ser_04_ep_01",
+        "ser_04_ep_02",
+        "ser_04_ep_03",
+        "ser_04_ep_04",
+        "ser_04_ep_05",
+        "ser_04_ep_06"
+      ]
+    }
+  },
+  "episodesById": {
+    "ser_01_ep_01": {
+      "id": "ser_01_ep_01",
+      "seriesId": "ser_01",
+      "episodeNumber": 1,
+      "title": "서명하는 순간 고개를 들었을 때",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_01.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 5,
+          "text": "\"도장만 찍으면 아버지 병원비, 오늘 안에 전액 정리됩니다.\""
+        },
+        {
+          "startSec": 5,
+          "endSec": 11,
+          "text": "펜을 내려놓고 고개를 든 순간, 내 숨이 멈췄다."
+        },
+        {
+          "startSec": 11,
+          "endSec": 18,
+          "text": "\"오랜만이네, 한수아. 계약서 조항은 다 읽었나?\""
+        }
+      ],
+      "baseLikeCount": 24800,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_01",
+        "cmt_02"
+      ]
+    },
+    "ser_01_ep_02": {
+      "id": "ser_01_ep_02",
+      "seriesId": "ser_01",
+      "episodeNumber": 2,
+      "title": "조항 4조: 절대 사랑에 빠지지 않는다",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_01.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"3년 전에 사라져 놓고 이제 와서 계약 결혼이라니.\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "\"사라진 건 내가 아니라 네가 보낸 이별 문자였어.\""
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "잠깐, 나는 그 문자를 보낸 적이 없는데... 누가 보낸 거지?"
+        }
+      ],
+      "baseLikeCount": 18420,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_03"
+      ]
+    },
+    "ser_01_ep_03": {
+      "id": "ser_01_ep_03",
+      "seriesId": "ser_01",
+      "episodeNumber": 3,
+      "title": "약혼녀라고 주장하는 여자의 등장",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_01.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"도현 오빠, 저 여자 그냥 계약직 비서라면서요?\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "그녀의 손목에 걸린 팔찌. 3년 전 내 휴대폰을 빌려갔던 날과 똑같다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "도현이 내 허리를 감싸며 말했다. \"인사해, 오늘부터 내 아내야.\""
+        }
+      ],
+      "baseLikeCount": 21950,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_04"
+      ]
+    },
+    "ser_01_ep_04": {
+      "id": "ser_01_ep_04",
+      "seriesId": "ser_01",
+      "episodeNumber": 4,
+      "title": "지워진 통화 녹음이 되살아나다",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_01.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "클라우드 백업에서 복원된 3년 전 음성 파일 하나."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "\"수아 번호로 문자 보냈으니까, 이제 도현 씨 내 옆에 남겨줘요.\""
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "도현의 눈빛이 차갑게 식었다. \"그날 밤, 진실이 이거였군.\""
+        }
+      ],
+      "baseLikeCount": 31200,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_05"
+      ]
+    },
+    "ser_01_ep_05": {
+      "id": "ser_01_ep_05",
+      "seriesId": "ser_01",
+      "episodeNumber": 5,
+      "title": "창립 기념 파티의 대형 스크린",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_01.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "화려한 샹들리에 아래, 내가 만든 디자인을 훔친 발표가 시작됐다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "도현이 마이크를 잡았다. \"진짜 디자이너의 원본 파일을 재생하죠.\""
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "대형 스크린에 3년 전 조작된 문자 내역까지 동시에 떴다!"
+        }
+      ],
+      "baseLikeCount": 29600,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_06"
+      ]
+    },
+    "ser_01_ep_06": {
+      "id": "ser_01_ep_06",
+      "seriesId": "ser_01",
+      "episodeNumber": 6,
+      "title": "계약서를 찢고 건넨 진짜 반지",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_01.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"1년 계약은 오늘부로 파기야.\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "놀란 내 눈앞에서 도현이 계약서를 반으로 찢었다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"이번엔 기한 없이, 진짜 내 옆에 있어줘.\""
+        }
+      ],
+      "baseLikeCount": 42100,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_07"
+      ]
+    },
+    "ser_02_ep_01": {
+      "id": "ser_02_ep_01",
+      "seriesId": "ser_02",
+      "episodeNumber": 1,
+      "title": "띠-띠-띠-띠, 열려버린 현관문",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_02.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "새벽 2시 04분. 어제 바꾼 비밀번호를 누군가 한 번에 눌렀다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "문고리가 돌아가는 소리. 나는 서둘러 안전고리를 걸었다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "틈 사이로 쪽지 한 장이 밀려 들어왔다. '오늘 밤 절대 자지 마.'"
+        }
+      ],
+      "baseLikeCount": 19300,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_08"
+      ]
+    },
+    "ser_02_ep_02": {
+      "id": "ser_02_ep_02",
+      "seriesId": "ser_02",
+      "episodeNumber": 2,
+      "title": "경비실 모니터에 찍힌 없는 층",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_02.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"1304호요? 그 집은 6개월 전부터 공실인데요.\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "CCTV 속 인물은 엘리베이터에서 13층이 아닌 지하 4층으로 사라졌다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "그런데 이 건물은 지하 2층까지만 있다고 적혀 있었다."
+        }
+      ],
+      "baseLikeCount": 15200,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_09"
+      ]
+    },
+    "ser_02_ep_03": {
+      "id": "ser_02_ep_03",
+      "seriesId": "ser_02",
+      "episodeNumber": 3,
+      "title": "벽지 뒤에서 발견한 USB",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_02.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "콘센트 커버 안쪽에서 작은 검은색 USB가 떨어졌다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "파일을 열자 전 세입자가 카메라를 향해 떨며 말하고 있었다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"관리소장을 믿지 마세요. 비밀번호를 아는 건 그 사람뿐입니다.\""
+        }
+      ],
+      "baseLikeCount": 17800,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_10"
+      ]
+    },
+    "ser_02_ep_04": {
+      "id": "ser_02_ep_04",
+      "seriesId": "ser_02",
+      "episodeNumber": 4,
+      "title": "정전된 복도, 비상계단의 발소리",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_02.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "영상 재생이 끝나자마자 13층 전체의 불이 꺼졌다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "현관 인터폰 화면에 웃고 있는 관리소장의 얼굴이 떴다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"입주민님, 잃어버린 물건 찾으셨다면서요? 문 좀 열어주시죠.\""
+        }
+      ],
+      "baseLikeCount": 22400,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_11"
+      ]
+    },
+    "ser_02_ep_05": {
+      "id": "ser_02_ep_05",
+      "seriesId": "ser_02",
+      "episodeNumber": 5,
+      "title": "지하 4층 비밀 서버실의 진실",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_02.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "비상구로 빠져나와 도착한 지하 4층엔 수십 개의 감시 모니터가 켜져 있었다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "실종된 전 세입자가 그곳에 갇힌 채 문을 두드리고 있었다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "내가 USB를 경찰 서버에 실시간 전송하는 순간, 경보음이 울렸다."
+        }
+      ],
+      "baseLikeCount": 24100,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_12"
+      ]
+    },
+    "ser_02_ep_06": {
+      "id": "ser_02_ep_06",
+      "seriesId": "ser_02",
+      "episodeNumber": 6,
+      "title": "사이렌 소리와 마지막 반전",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_02.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "경찰이 지하 문을 부수고 들어오자 관리소장은 현장에서 체포됐다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "구출된 세입자가 내게 속삭였다. \"쪽지는 제가 보낸 게 아니에요.\""
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "그때 내 폰에 문자 한 통이 왔다. '이제 1305호로 이사 오세요.'"
+        }
+      ],
+      "baseLikeCount": 30500,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_13"
+      ]
+    },
+    "ser_03_ep_01": {
+      "id": "ser_03_ep_01",
+      "seriesId": "ser_03",
+      "episodeNumber": 1,
+      "title": "10년 만에 열린 연회장의 문",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_03.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"가짜 딸이 여기가 어디라고 감히 발을 들여!\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "새어머니가 와인잔을 들어 올린 순간, 변호사가 황급히 고개를 숙였다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"한서윤 대표님, 회장님의 특별 지분 위임장 확인됐습니다.\""
+        }
+      ],
+      "baseLikeCount": 26100,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_14"
+      ]
+    },
+    "ser_03_ep_02": {
+      "id": "ser_03_ep_02",
+      "seriesId": "ser_03",
+      "episodeNumber": 2,
+      "title": "유전자 검사서 바꿔치기의 증거",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_03.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"10년 전 그 병원 연구원, 아직도 찾고 계셨죠?\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "내가 건넨 봉투 안에는 새어머니의 송금 내역과 원본 검사서가 들어있었다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "연회장의 모든 기자들이 플래시를 터뜨리기 시작했다."
+        }
+      ],
+      "baseLikeCount": 20300,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_15"
+      ]
+    },
+    "ser_03_ep_03": {
+      "id": "ser_03_ep_03",
+      "seriesId": "ser_03",
+      "episodeNumber": 3,
+      "title": "이사회 긴급 해임안 표결",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_03.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"지분 3%가 부족해! 넌 날 못 끌어내려!\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "그때 닫혀 있던 이사회 문이 열리며 휠체어를 탄 회장이 들어왔다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"내 지분 15%를 막내딸 서윤에게 전부 위임한다.\""
+        }
+      ],
+      "baseLikeCount": 23700,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_16"
+      ]
+    },
+    "ser_03_ep_04": {
+      "id": "ser_03_ep_04",
+      "seriesId": "ser_03",
+      "episodeNumber": 4,
+      "title": "비자금 계좌의 진짜 주인",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_03.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "회장님 약을 바꿔치기하려던 비서가 현장에서 붙잡혔다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "그가 지목한 배후는 새어머니가 아닌, 믿었던 큰오빠였다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"서윤아, 네가 이 게임의 진짜 판을 아직 모르는구나.\""
+        }
+      ],
+      "baseLikeCount": 25400,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_17"
+      ]
+    },
+    "ser_03_ep_05": {
+      "id": "ser_03_ep_05",
+      "seriesId": "ser_03",
+      "episodeNumber": 5,
+      "title": "역공: 가짜 계약서의 덫",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_03.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "큰오빠가 해외 페이퍼컴퍼니에 넘기려던 핵심 기술 특허."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "하지만 그 페이퍼컴퍼니의 실소유주는 바로 나, 한서윤이었다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"오빠가 서명한 순간, 횡령 증거는 검찰에 자동 접수됐어.\""
+        }
+      ],
+      "baseLikeCount": 28900,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_18"
+      ]
+    },
+    "ser_03_ep_06": {
+      "id": "ser_03_ep_06",
+      "seriesId": "ser_03",
+      "episodeNumber": 6,
+      "title": "왕관을 쓴 막내딸",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_03.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "모든 배신자들이 퇴장한 주주총회장."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "아버지가 내 손을 잡았다. \"미안하다, 너무 늦게 지켜줘서.\""
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"괜찮아요 아빠. 이제부터 제가 이 회사를 지킬게요.\""
+        }
+      ],
+      "baseLikeCount": 35800,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_19"
+      ]
+    },
+    "ser_04_ep_01": {
+      "id": "ser_04_ep_01",
+      "seriesId": "ser_04",
+      "episodeNumber": 1,
+      "title": "옷장 속 낡은 보자기 안의 통장",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_04.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "응급실에 실려 간 시어머니의 짐을 챙기다 낡은 통장을 발견했다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "예금주 칸에 적힌 이름은 놀랍게도 내 이름이었다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "잔액 4억 8천만 원. 매달 '고생한 우리 민지 몫'이라 적혀 있었다."
+        }
+      ],
+      "baseLikeCount": 14500,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_20"
+      ]
+    },
+    "ser_04_ep_02": {
+      "id": "ser_04_ep_02",
+      "seriesId": "ser_04",
+      "episodeNumber": 2,
+      "title": "시누이가 노린 비밀번호",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_04.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "\"올케, 엄마 통장 어디 있어? 그건 원래 내 몫이야!\""
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "병실 앞에서 통장을 빼앗으려는 시누이 앞을 남편이 막아섰다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "통장 마지막 장에 끼워진 시어머니의 자필 편지가 떨어졌다."
+        }
+      ],
+      "baseLikeCount": 11900,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_21"
+      ]
+    },
+    "ser_04_ep_03": {
+      "id": "ser_04_ep_03",
+      "seriesId": "ser_04",
+      "episodeNumber": 3,
+      "title": "어머니가 일부러 못되게 굴었던 이유",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_04.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "'네가 착해서 시누이 빚까지 다 떠안을까 봐 일부러 악역을 했다.'"
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "편지를 읽으며 참았던 눈물이 터져 나왔다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "그때 병실 안에서 시어머니의 손가락이 미세하게 움직였다."
+        }
+      ],
+      "baseLikeCount": 16200,
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "seedCommentIds": [
+        "cmt_22"
+      ]
+    },
+    "ser_04_ep_04": {
+      "id": "ser_04_ep_04",
+      "seriesId": "ser_04",
+      "episodeNumber": 4,
+      "title": "깨어난 시어머니의 첫 마디",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_04.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "의식을 찾은 어머니가 가장 먼저 찾은 사람은 아들이 아니라 나였다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "\"민지야... 통장 그거, 절대로 작은애한테 주지 마.\""
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "문 밖에서 엿듣던 시누이의 얼굴이 하얗게 질렸다."
+        }
+      ],
+      "baseLikeCount": 17100,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_23"
+      ]
+    },
+    "ser_04_ep_05": {
+      "id": "ser_04_ep_05",
+      "seriesId": "ser_04",
+      "episodeNumber": 5,
+      "title": "가족 회의에서 터진 사채의 비밀",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_04.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "시누이가 몰래 집 담보 대출을 받으려던 위임장이 들통났다."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "어머니는 이미 지난달 집 명의까지 공동명의로 막아둔 상태였다."
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"다시는 네 올케 눈물 흘리게 두지 않을 거다.\""
+        }
+      ],
+      "baseLikeCount": 18900,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_24"
+      ]
+    },
+    "ser_04_ep_06": {
+      "id": "ser_04_ep_06",
+      "seriesId": "ser_04",
+      "episodeNumber": 6,
+      "title": "20년 만에 함께 떠난 첫 여행",
+      "durationSec": 18,
+      "videoUrl": "",
+      "posterUrl": "./posters/ser_04.jpg",
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 6,
+          "text": "퇴원한 어머니와 함께 찾은 바닷가."
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "text": "\"어머니, 이제는 제발 좋은 말만 하고 사세요.\""
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "text": "\"그래, 고맙다 우리 딸.\" 두 사람의 따뜻한 미소로 막이 내린다."
+        }
+      ],
+      "baseLikeCount": 22300,
+      "isFree": false,
+      "unlockCostCoins": 20,
+      "seedCommentIds": [
+        "cmt_25"
+      ]
+    }
+  },
+  "seedCommentsById": {
+    "cmt_01": {
+      "id": "cmt_01",
+      "episodeId": "ser_01_ep_01",
+      "authorName": "드라마덕후",
+      "body": "1화 엔딩 눈빛 미쳤다 ㄷㄷ 바로 2화 갑니다",
+      "createdAt": 1764500000000,
+      "isUserAuthored": false
+    },
+    "cmt_02": {
+      "id": "cmt_02",
+      "episodeId": "ser_01_ep_01",
+      "authorName": "소라빵",
+      "body": "전남친이 계약결혼 상대라니 클리셰인데 너무 맛있음",
+      "createdAt": 1764503600000,
+      "isUserAuthored": false
+    },
+    "cmt_03": {
+      "id": "cmt_03",
+      "episodeId": "ser_01_ep_02",
+      "authorName": "밤샘정주행",
+      "body": "누가 이별 문자 조작한 거임?! 소름",
+      "createdAt": 1764507200000,
+      "isUserAuthored": false
+    },
+    "cmt_04": {
+      "id": "cmt_04",
+      "episodeId": "ser_01_ep_03",
+      "authorName": "민트초코",
+      "body": "오늘부터 내 아내야 대사 실화냐고 심장 떨어짐",
+      "createdAt": 1764510800000,
+      "isUserAuthored": false
+    },
+    "cmt_05": {
+      "id": "cmt_05",
+      "episodeId": "ser_01_ep_04",
+      "authorName": "사이다맛집",
+      "body": "드디어 녹음 복원!! 코인 쓴 보람 있다",
+      "createdAt": 1764514400000,
+      "isUserAuthored": false
+    },
+    "cmt_06": {
+      "id": "cmt_06",
+      "episodeId": "ser_01_ep_05",
+      "authorName": "로맨스러버",
+      "body": "파티 스크린 공개 씬 통쾌해서 3번 돌려봄",
+      "createdAt": 1764518000000,
+      "isUserAuthored": false
+    },
+    "cmt_07": {
+      "id": "cmt_07",
+      "episodeId": "ser_01_ep_06",
+      "authorName": "완결장인",
+      "body": "계약서 찢는 연출 레전드... 시즌2 주세요",
+      "createdAt": 1764521600000,
+      "isUserAuthored": false
+    },
+    "cmt_08": {
+      "id": "cmt_08",
+      "episodeId": "ser_02_ep_01",
+      "authorName": "스릴러광",
+      "body": "새벽에 불 끄고 보다가 현관문 쳐다봄...",
+      "createdAt": 1764525200000,
+      "isUserAuthored": false
+    },
+    "cmt_09": {
+      "id": "cmt_09",
+      "episodeId": "ser_02_ep_02",
+      "authorName": "추리왕",
+      "body": "지하 4층 떡밥 대박이다 ㄷㄷ",
+      "createdAt": 1764528800000,
+      "isUserAuthored": false
+    },
+    "cmt_10": {
+      "id": "cmt_10",
+      "episodeId": "ser_02_ep_03",
+      "authorName": "코난지망생",
+      "body": "역시 관리소장이 수상했어!!",
+      "createdAt": 1764532400000,
+      "isUserAuthored": false
+    },
+    "cmt_11": {
+      "id": "cmt_11",
+      "episodeId": "ser_02_ep_04",
+      "authorName": "심장쫄깃",
+      "body": "인터폰 웃는 얼굴에서 소리 지름",
+      "createdAt": 1764536000000,
+      "isUserAuthored": false
+    },
+    "cmt_12": {
+      "id": "cmt_12",
+      "episodeId": "ser_02_ep_05",
+      "authorName": "밤공기",
+      "body": "전개 속도 진짜 미쳤네 1분 순삭",
+      "createdAt": 1764539600000,
+      "isUserAuthored": false
+    },
+    "cmt_13": {
+      "id": "cmt_13",
+      "episodeId": "ser_02_ep_06",
+      "authorName": "반전마니아",
+      "body": "1305호 엔딩 소름 돋아서 잠 다 깼다",
+      "createdAt": 1764543200000,
+      "isUserAuthored": false
+    },
+    "cmt_14": {
+      "id": "cmt_14",
+      "episodeId": "ser_03_ep_01",
+      "authorName": "복수극최고",
+      "body": "등장하자마자 분위기 압살ㅋㅋㅋ 시원하다",
+      "createdAt": 1764546800000,
+      "isUserAuthored": false
+    },
+    "cmt_15": {
+      "id": "cmt_15",
+      "episodeId": "ser_03_ep_02",
+      "authorName": "탄산수",
+      "body": "10년 묵은 체증이 싹 내려감",
+      "createdAt": 1764550400000,
+      "isUserAuthored": false
+    },
+    "cmt_16": {
+      "id": "cmt_16",
+      "episodeId": "ser_03_ep_03",
+      "authorName": "회장님팬",
+      "body": "휠체어 등장 씬 전율 돋는다",
+      "createdAt": 1764554000000,
+      "isUserAuthored": false
+    },
+    "cmt_17": {
+      "id": "cmt_17",
+      "episodeId": "ser_03_ep_04",
+      "authorName": "반전주의",
+      "body": "큰오빠가 최종 흑막이었다니!!",
+      "createdAt": 1764557600000,
+      "isUserAuthored": false
+    },
+    "cmt_18": {
+      "id": "cmt_18",
+      "episodeId": "ser_03_ep_05",
+      "authorName": "서윤화이팅",
+      "body": "페이퍼컴퍼니 실소유주 역공 미쳤다",
+      "createdAt": 1764561200000,
+      "isUserAuthored": false
+    },
+    "cmt_19": {
+      "id": "cmt_19",
+      "episodeId": "ser_03_ep_06",
+      "authorName": "정주행완료",
+      "body": "6화까지 쉴 틈 없이 달렸네 깔끔한 완결!",
+      "createdAt": 1764564800000,
+      "isUserAuthored": false
+    },
+    "cmt_20": {
+      "id": "cmt_20",
+      "episodeId": "ser_04_ep_01",
+      "authorName": "눈물버튼",
+      "body": "통장 문구 보고 벌써 울컥함...",
+      "createdAt": 1764568400000,
+      "isUserAuthored": false
+    },
+    "cmt_21": {
+      "id": "cmt_21",
+      "episodeId": "ser_04_ep_02",
+      "authorName": "사이다필요",
+      "body": "시누이 진짜 얄밉네 남편 잘 막았다",
+      "createdAt": 1764572000000,
+      "isUserAuthored": false
+    },
+    "cmt_22": {
+      "id": "cmt_22",
+      "episodeId": "ser_04_ep_03",
+      "authorName": "감동실화",
+      "body": "어머니 속마음 편지에서 오열 중",
+      "createdAt": 1764575600000,
+      "isUserAuthored": false
+    },
+    "cmt_23": {
+      "id": "cmt_23",
+      "episodeId": "ser_04_ep_04",
+      "authorName": "효도하자",
+      "body": "깨어나셔서 다행이다 ㅠㅠ",
+      "createdAt": 1764579200000,
+      "isUserAuthored": false
+    },
+    "cmt_24": {
+      "id": "cmt_24",
+      "episodeId": "ser_04_ep_05",
+      "authorName": "참교육",
+      "body": "공동명의 미리 해두신 어머니 센스 최고",
+      "createdAt": 1764582800000,
+      "isUserAuthored": false
+    },
+    "cmt_25": {
+      "id": "cmt_25",
+      "episodeId": "ser_04_ep_06",
+      "authorName": "따뜻한엔딩",
+      "body": "마지막 대사 '우리 딸'에서 완전 무너짐",
+      "createdAt": 1764586400000,
+      "isUserAuthored": false
+    }
+  }
+}

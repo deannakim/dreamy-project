@@ -1,0 +1,163 @@
+// UnlockSheet — MOD_UNLOCK: 코인 해금 확인 + 무료 광고 보상 충전
+// 해금 판정/차감은 스토어 액션(unlockEpisodeWithCoins)에만 맡기고, 화면은 비교·안내만 담당한다.
+import { Coins, Lock, Sparkles } from 'lucide-react';
+import type { Episode, Series } from '@/contracts/schema';
+import { REWARD_AD_COINS } from '@/contracts/stateMachine';
+import { catalog, t } from '@/core/data/catalogLoader';
+import { BottomSheet } from '@/core/ui/BottomSheet';
+import { useDreamyStore } from '@/store/useDreamyStore';
+
+interface CoinRowProps {
+  label: string;
+  value: string;
+  isBalance?: boolean;
+  isShort?: boolean;
+}
+
+function CoinRow({ label, value, isBalance = false, isShort = false }: CoinRowProps) {
+  return (
+    <div className="flex items-center justify-between gap-3 py-1.5">
+      <span className="text-[12px] font-medium text-white/50">{label}</span>
+      <span
+        className={[
+          'flex items-center gap-1 text-[13px] font-bold tabular-nums',
+          isShort ? 'text-rose-300' : isBalance ? 'text-amber-300' : 'text-white',
+        ].join(' ')}
+      >
+        <Coins className="h-3.5 w-3.5" strokeWidth={2.4} />
+        {value}
+      </span>
+    </div>
+  );
+}
+
+export function UnlockSheet() {
+  const activeModal = useDreamyStore((s) => s.activeModal);
+  const modalContextEpisodeId = useDreamyStore((s) => s.modalContextEpisodeId);
+  const player = useDreamyStore((s) => s.player);
+  const wallet = useDreamyStore((s) => s.wallet);
+  const rewardAdCountdownSec = useDreamyStore((s) => s.rewardAdCountdownSec);
+  const closeModal = useDreamyStore((s) => s.closeModal);
+  const unlockEpisodeWithCoins = useDreamyStore((s) => s.unlockEpisodeWithCoins);
+  const startRewardAd = useDreamyStore((s) => s.startRewardAd);
+
+  const isOpen = activeModal === 'MOD_UNLOCK';
+
+  const episodeId = player.pendingUnlockEpisodeId ?? modalContextEpisodeId;
+  const episode: Episode | undefined = episodeId ? catalog.episodesById[episodeId] : undefined;
+  const series: Series | undefined = episode ? catalog.seriesById[episode.seriesId] : undefined;
+
+  const hasEnoughCoins = episode ? wallet.coins >= episode.unlockCostCoins : false;
+  const isAdRunning = rewardAdCountdownSec !== null;
+
+  return (
+    <BottomSheet
+      isOpen={isOpen && Boolean(episode && series)}
+      title={t('unlock.sheet_title')}
+      onClose={closeModal}
+    >
+      {episode && series ? (
+        <>
+          {/* 대상 회차 */}
+          <div className="flex items-start gap-3">
+            <div
+              className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl"
+              style={{ backgroundImage: series.posterGradient }}
+              aria-hidden="true"
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
+              <Lock
+                className="absolute inset-0 m-auto h-4 w-4 text-white/70"
+                strokeWidth={2.2}
+              />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-medium tracking-wide text-rose-300/90">
+                {t('unlock.target_label', {
+                  series: series.title,
+                  num: episode.episodeNumber,
+                })}
+              </p>
+              <h3 className="mt-1 line-clamp-2 text-[14px] leading-snug font-bold text-white">
+                {episode.title}
+              </h3>
+            </div>
+          </div>
+
+          {/* 코인 비교 카드 */}
+          <div className="mt-4 divide-y divide-white/8 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-1.5">
+            <CoinRow
+              label={t('unlock.cost_label')}
+              value={t('library.coins_unit', { coins: episode.unlockCostCoins })}
+              isShort={!hasEnoughCoins}
+            />
+            <CoinRow
+              label={t('unlock.balance_label')}
+              value={t('library.coins_unit', { coins: wallet.coins })}
+              isBalance
+            />
+          </div>
+
+          {/* 코인 부족 안내 */}
+          {!hasEnoughCoins ? (
+            <div
+              role="alert"
+              className="mt-3 flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-2.5"
+            >
+              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" strokeWidth={2.2} />
+              <p className="text-[11.5px] leading-relaxed text-amber-100/85">
+                {t('unlock.insufficient')}
+              </p>
+            </div>
+          ) : null}
+
+          {/* 메인 해금 버튼 */}
+          <button
+            type="button"
+            onClick={() => {
+              unlockEpisodeWithCoins(episode.id);
+            }}
+            disabled={!hasEnoughCoins}
+            className={[
+              'mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3',
+              'text-[13.5px] font-bold transition-transform duration-150 active:scale-[0.98]',
+              'outline-none focus-visible:ring-2 focus-visible:ring-rose-300/60',
+              hasEnoughCoins
+                ? 'bg-rose-500 text-white shadow-[0_10px_24px_rgba(244,63,94,0.28)]'
+                : 'cursor-not-allowed bg-white/8 text-white/35',
+            ].join(' ')}
+          >
+            <Lock className="h-3.5 w-3.5" strokeWidth={2.6} />
+            {t('unlock.confirm_button', { coins: episode.unlockCostCoins })}
+          </button>
+
+          {/* 무료 광고 보상 버튼 */}
+          <button
+            type="button"
+            onClick={() => {
+              startRewardAd();
+            }}
+            disabled={isAdRunning}
+            className={[
+              'mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border px-4 py-3',
+              'text-[13px] font-semibold transition-transform duration-150 active:scale-[0.98]',
+              'outline-none focus-visible:ring-2 focus-visible:ring-amber-300/50',
+              isAdRunning
+                ? 'cursor-not-allowed border-white/10 bg-white/[0.03] text-white/40'
+                : 'border-amber-300/30 bg-amber-300/10 text-amber-200',
+            ].join(' ')}
+          >
+            <Sparkles
+              className={['h-3.5 w-3.5', isAdRunning ? 'animate-pulse' : ''].join(' ')}
+              strokeWidth={2.4}
+            />
+            {isAdRunning
+              ? t('unlock.reward_ad_counting', { sec: rewardAdCountdownSec ?? 0 })
+              : t('unlock.reward_ad_button', { coins: REWARD_AD_COINS })}
+          </button>
+        </>
+      ) : null}
+    </BottomSheet>
+  );
+}
