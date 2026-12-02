@@ -2,6 +2,7 @@
 // Dreamy 4계층 역설계 2단계: 단일 Zustand 상태 스토어 및 전이 액션
 
 import { create } from 'zustand';
+import type { AuthUser, CoinPack } from '@/contracts/monetization';
 import type {
   CommentItem,
   DiscoverSort,
@@ -15,6 +16,14 @@ import type {
   TextKey,
   WatchHistoryEntry,
 } from '@/contracts/schema';
+import {
+  deleteAccountBackend,
+  isCloudBackendConfigured,
+  signInWithEmailOtp,
+  signInWithOAuthProvider,
+  signOutBackend,
+} from '@/services/backend';
+import { purchaseCoinPackIap, restorePurchasesIap } from '@/services/iapService';
 import {
   ALLOWED_MODALS_BY_SCREEN,
   DAILY_BONUS_COINS,
@@ -70,9 +79,22 @@ export interface DreamyActions {
   showToast: (textKey: TextKey, params?: Record<string, string | number>) => void;
   dismissToast: () => void;
   resetAllData: () => void;
+  purchaseCoinPack: (pack: CoinPack) => Promise<boolean>;
+  restorePurchases: () => Promise<void>;
+  signInWithProvider: (provider: 'apple' | 'google') => Promise<boolean>;
+  signInWithEmail: (email: string) => Promise<boolean>;
+  signOut: () => Promise<void>;
+  deleteAccount: () => Promise<boolean>;
 }
 
-export type DreamyStore = DreamyState & DreamyActions;
+export interface TurnkeyRuntimeState {
+  authUser: AuthUser | null;
+  isAuthLoading: boolean;
+  isPurchasing: boolean;
+  isCloudConnected: boolean;
+}
+
+export type DreamyStore = DreamyState & TurnkeyRuntimeState & DreamyActions;
 
 function extractPersisted(state: DreamyState): PersistedUserState {
   return {
@@ -147,6 +169,10 @@ export const useDreamyStore = create<DreamyStore>((set, get) => ({
   },
   rewardAdCountdownSec: null,
   toast: null,
+  authUser: null,
+  isAuthLoading: false,
+  isPurchasing: false,
+  isCloudConnected: isCloudBackendConfigured(),
 
   showToast: (textKey, params) => {
     toastSeq += 1;
@@ -737,5 +763,105 @@ export const useDreamyStore = create<DreamyStore>((set, get) => ({
       },
     });
     get().showToast('toast.data_reset');
+  },
+
+  purchaseCoinPack: async (pack) => {
+    if (get().isPurchasing) return false;
+    set({ isPurchasing: true });
+    try {
+      const result = await purchaseCoinPackIap(pack);
+      if (!result.ok) {
+        return false;
+      }
+      set((s) => ({
+        wallet: { ...s.wallet, coins: s.wallet.coins + result.grantedCoins },
+      }));
+      savePersistedState(extractPersisted(get()));
+      get().showToast(
+        result.mode === 'native_iap' ? 'toast.coins_purchased' : 'toast.coins_purchased_sandbox',
+        { coins: result.grantedCoins },
+      );
+      return true;
+    } finally {
+      set({ isPurchasing: false });
+    }
+  },
+
+  restorePurchases: async () => {
+    if (get().isPurchasing) return;
+    set({ isPurchasing: true });
+    try {
+      await restorePurchasesIap();
+      get().showToast('toast.purchases_restored');
+    } finally {
+      set({ isPurchasing: false });
+    }
+  },
+
+  signInWithProvider: async (provider) => {
+    if (get().isAuthLoading) return false;
+    set({ isAuthLoading: true });
+    try {
+      const res = await signInWithOAuthProvider(provider);
+      if (!res.ok) return false;
+      if (res.user) {
+        set({ authUser: res.user, activeModal: 'NONE' });
+        get().showToast('toast.signed_in', { name: res.user.displayName });
+      }
+      return true;
+    } finally {
+      set({ isAuthLoading: false });
+    }
+  },
+
+  signInWithEmail: async (email) => {
+    if (get().isAuthLoading) return false;
+    set({ isAuthLoading: true });
+    try {
+      const res = await signInWithEmailOtp(email);
+      if (!res.ok) return false;
+      if (res.user) {
+        set({ authUser: res.user, activeModal: 'NONE' });
+        get().showToast('toast.signed_in', { name: res.user.displayName });
+      } else {
+        set({ activeModal: 'NONE' });
+        get().showToast('toast.magic_link_sent');
+      }
+      return true;
+    } finally {
+      set({ isAuthLoading: false });
+    }
+  },
+
+  signOut: async () => {
+    await signOutBackend();
+    set({ authUser: null, activeModal: 'NONE' });
+    get().showToast('toast.signed_out');
+  },
+
+  deleteAccount: async () => {
+    if (get().isAuthLoading) return false;
+    set({ isAuthLoading: true });
+    try {
+      const res = await deleteAccountBackend();
+      if (!res.ok) return false;
+      const fresh = clearPersistedState();
+      lastPersistedProgressSec = -1;
+      set({
+        ...fresh,
+        authUser: null,
+        activeTab: 'SCR_FEED',
+        currentScreen: 'SCR_FEED',
+        returnScreen: 'SCR_FEED',
+        activeModal: 'NONE',
+        modalContextSeriesId: null,
+        modalContextEpisodeId: null,
+        activeFeedIndex: 0,
+      });
+      get().showToast('toast.account_deleted');
+      return true;
+    } finally {
+      set({ isAuthLoading: false });
+    }
   },
 }));

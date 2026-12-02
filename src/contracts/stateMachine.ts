@@ -23,10 +23,10 @@ export const ALLOWED_SCREEN_TRANSITIONS: Record<ScreenId, readonly ScreenId[]> =
 };
 
 export const ALLOWED_MODALS_BY_SCREEN: Record<ScreenId, readonly ModalId[]> = {
-  SCR_FEED: ['NONE', 'MOD_EPISODES', 'MOD_COMMENTS', 'MOD_UNLOCK'],
-  SCR_DISCOVER: ['NONE'],
-  SCR_LIBRARY: ['NONE'],
-  SCR_PLAYER: ['NONE', 'MOD_EPISODES', 'MOD_UNLOCK', 'MOD_COMMENTS'],
+  SCR_FEED: ['NONE', 'MOD_EPISODES', 'MOD_COMMENTS', 'MOD_UNLOCK', 'MOD_SHOP', 'MOD_AUTH'],
+  SCR_DISCOVER: ['NONE', 'MOD_SHOP', 'MOD_AUTH'],
+  SCR_LIBRARY: ['NONE', 'MOD_SHOP', 'MOD_AUTH'],
+  SCR_PLAYER: ['NONE', 'MOD_EPISODES', 'MOD_UNLOCK', 'MOD_COMMENTS', 'MOD_SHOP', 'MOD_AUTH'],
 };
 
 export const PLAYBACK_RATES: readonly PlaybackRate[] = [1, 1.25, 1.5, 2] as const;

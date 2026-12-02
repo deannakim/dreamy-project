@@ -1,0 +1,33 @@
+{
+  "id": "ser_05",
+  "title": "새 드라마 제목을 여기에 입력하세요",
+  "synopsis": "2~3줄짜리 후킹 줄거리를 입력하세요.",
+  "genreIds": ["romance"],
+  "posterFile": "poster.jpg",
+  "badgeKey": "badge.new",
+  "isTrending": true,
+  "freeEpisodeCount": 3,
+  "viewCountLabel": "NEW",
+  "episodes": [
+    {
+      "episodeNumber": 1,
+      "title": "1화 소제목",
+      "durationSec": 60,
+      "videoFile": "ep01.mp4",
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "subtitles": [
+        { "startSec": 0, "endSec": 5, "text": "첫 번째 대사 자막" }
+      ]
+    },
+    {
+      "episodeNumber": 2,
+      "title": "2화 소제목 (외부 HLS 스트리밍 예시)",
+      "durationSec": 60,
+      "videoUrl": "https://your-r2-domain.com/videos/ser_05_ep_02/index.m3u8",
+      "isFree": true,
+      "unlockCostCoins": 0,
+      "subtitles": []
+    }
+  ]
+}

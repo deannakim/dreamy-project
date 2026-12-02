@@ -3,7 +3,7 @@
 
 export type ScreenId = 'SCR_FEED' | 'SCR_DISCOVER' | 'SCR_LIBRARY' | 'SCR_PLAYER';
 export type TabScreenId = 'SCR_FEED' | 'SCR_DISCOVER' | 'SCR_LIBRARY';
-export type ModalId = 'NONE' | 'MOD_EPISODES' | 'MOD_UNLOCK' | 'MOD_COMMENTS';
+export type ModalId = 'NONE' | 'MOD_EPISODES' | 'MOD_UNLOCK' | 'MOD_COMMENTS' | 'MOD_SHOP' | 'MOD_AUTH';
 export type GenreId = 'romance' | 'revenge' | 'thriller' | 'family';
 export type DiscoverSort = 'all' | 'trending';
 export type PlaybackStatus = 'IDLE' | 'PLAYING' | 'PAUSED' | 'LOCKED' | 'ENDED_SERIES';
