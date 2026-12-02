@@ -1,7 +1,18 @@
 // LibraryView — SCR_LIBRARY: 내 서재 (계정/로그인 · 코인 지갑 · 일일 출석 · 이어보기 · 찜한 드라마 · 데이터 초기화 · 법적 고지)
 // 이어보기 목록은 계약 함수 getSortedWatchHistory, 진행률은 computeSeriesProgressPercent로만 만든다.
 import { useMemo } from 'react';
-import { Bookmark, CheckCircle2, Clock, Coins, Gift, Play, Plus, RotateCcw, User } from 'lucide-react';
+import {
+  Bookmark,
+  CheckCircle2,
+  Clapperboard,
+  Clock,
+  Coins,
+  Gift,
+  Play,
+  Plus,
+  RotateCcw,
+  User,
+} from 'lucide-react';
 import type { Series, WatchHistoryEntry } from '@/contracts/schema';
 import { DAILY_BONUS_COINS } from '@/contracts/stateMachine';
 import {
@@ -182,8 +193,20 @@ export function LibraryView() {
 
   return (
     <div className="h-full overflow-y-auto no-scrollbar pb-8">
-      <header className="px-4 pt-4 pb-1">
+      <header className="px-4 pt-4 pb-1 flex items-center justify-between">
         <h1 className="text-lg font-bold text-white">{t('library.title')}</h1>
+
+        {/* 크리에이터 스튜디오 진입 (관리자 승인 콘솔 ↔ 시청자 앱) */}
+        <button
+          type="button"
+          onClick={() => {
+            window.location.hash = '#/studio';
+          }}
+          className="flex shrink-0 items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/15 px-2.5 py-1 text-[10.5px] font-bold text-rose-100 transition-colors active:bg-rose-500/25"
+        >
+          <Clapperboard className="h-3 w-3" />
+          <span>{t('studio.open_button')}</span>
+        </button>
       </header>
 
       {/* 1) 계정 / 로그인 (게스트면 로그인 유도, 로그인 상태면 계정 관리) */}
