@@ -3,7 +3,12 @@
 
 import catalogJson from '@/data/catalog.json';
 import uiStringsJson from '@/data/uiStrings.json';
-import type { CatalogData, TextKey } from '@/contracts/schema';
+import type { CatalogData, Episode, Series, SeriesId, TextKey } from '@/contracts/schema';
+import {
+  STUDIO_STORAGE_KEY,
+  convertSubmissionToCatalogEntries,
+  parseStudioState,
+} from '@/contracts/studioRules';
 
 function buildAndValidateCatalog(): CatalogData {
   const data: CatalogData = {
@@ -46,6 +51,49 @@ function buildAndValidateCatalog(): CatalogData {
 }
 
 export const catalog: CatalogData = buildAndValidateCatalog();
+
+export function registerPublishedSeries(series: Series, episodes: Episode[]): void {
+  catalog.seriesById[series.id] = series;
+  for (const ep of episodes) {
+    catalog.episodesById[ep.id] = ep;
+  }
+  if (!catalog.feedSeriesOrder.includes(series.id)) {
+    catalog.feedSeriesOrder.unshift(series.id);
+  }
+}
+
+export function unregisterPublishedSeries(seriesId: SeriesId): void {
+  const existing = catalog.seriesById[seriesId];
+  if (existing) {
+    for (const eid of existing.episodeIds) {
+      delete catalog.episodesById[eid];
+    }
+    delete catalog.seriesById[seriesId];
+  }
+  const idx = catalog.feedSeriesOrder.indexOf(seriesId);
+  if (idx >= 0) {
+    catalog.feedSeriesOrder.splice(idx, 1);
+  }
+}
+
+// 부팅 시 스튜디오에서 이미 승인(published)된 크리에이터 작품을 카탈로그에 자동 반영
+if (typeof window !== 'undefined') {
+  try {
+    const rawStudio = window.localStorage.getItem(STUDIO_STORAGE_KEY);
+    if (rawStudio) {
+      const studio = parseStudioState(rawStudio);
+      const publishedList = Object.values(studio.submissionsById)
+        .filter((sub) => sub.status === 'published')
+        .sort((a, b) => (a.reviewedAt ?? a.updatedAt) - (b.reviewedAt ?? b.updatedAt));
+      for (const sub of publishedList) {
+        const { series, episodes } = convertSubmissionToCatalogEntries(sub);
+        registerPublishedSeries(series, episodes);
+      }
+    }
+  } catch {
+    // ignore storage read error
+  }
+}
 
 export function t(key: TextKey, params?: Record<string, string | number>): string {
   const template = catalog.uiStrings[key];
