@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Film, Heart, Play, Volume2 } from 'lucide-react';
+import Hls from 'hls.js';
 import type { Episode, Series } from '@/contracts/schema';
 import { getActiveSceneShot, getActiveSubtitleText } from '@/contracts/rules';
 import { cinematicAudio } from '@/core/audio/cinematicAudio';
@@ -15,6 +16,8 @@ const FALLBACK_TICK_MS = 250;
 const DOUBLE_TAP_WINDOW_MS = 230;
 /** 하트 버스트 표시 시간 (ms) — CSS 애니메이션 길이와 동일 */
 const HEART_BURST_MS = 750;
+/** HLS 네이티브 재생 지원 판정용 MIME 타입 (Safari/iOS) */
+const HLS_NATIVE_MIME_TYPE = 'application/vnd.apple.mpegurl';
 
 interface HeartBurst {
   id: number;
@@ -74,6 +77,11 @@ export function VideoSurface({
   const [localTimeSec, setLocalTimeSec] = useState<number>(Math.max(0, initialTimeSec));
   const [fallbackMode, setFallbackMode] = useState<boolean>(episode.videoUrl.trim().length === 0);
   const [heartBursts, setHeartBursts] = useState<HeartBurst[]>([]);
+
+  /** 재생 소스 URL (앞뒤 공백 제거) */
+  const videoUrl = episode.videoUrl.trim();
+  /** HLS(.m3u8) 스트림 여부 — 네이티브 재생 또는 hls.js 연결 대상 */
+  const isHlsSource = videoUrl.toLowerCase().includes('.m3u8');
 
   // initialTimeSec 최신값 보관 (episode 전환 시점에 정확히 읽기 위함)
   useEffect(() => {
@@ -159,6 +167,50 @@ export function VideoSurface({
     if (video) video.pause();
     setFallbackMode(true);
   }, []);
+
+  // HLS(.m3u8) 스트림 연결 — Safari/iOS는 네이티브 재생, 그 외는 hls.js
+  // 치명적 오류(fatal)에서는 hls를 파괴하고 폴백 시네마 씬 모드로 넘긴다.
+  useEffect(() => {
+    if (!isHlsSource) return undefined;
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    // Safari/iOS: 브라우저가 HLS를 직접 재생한다.
+    if (video.canPlayType(HLS_NATIVE_MIME_TYPE)) {
+      video.src = videoUrl;
+      return () => {
+        video.removeAttribute('src');
+        video.load();
+      };
+    }
+
+    // hls.js(MSE)도 쓸 수 없으면 즉시 폴백 시네마 씬으로 넘긴다.
+    if (!Hls.isSupported()) {
+      enterFallbackMode();
+      return undefined;
+    }
+
+    const hls = new Hls();
+    /** 이미 파괴했는지 (fatal → 클린업 순서에서 이중 destroy 방지) */
+    let isDisposed = false;
+    const disposeHls = () => {
+      if (isDisposed) return;
+      isDisposed = true;
+      hls.destroy();
+    };
+
+    hls.on(Hls.Events.ERROR, (_event, data) => {
+      if (!data.fatal) return;
+      disposeHls();
+      enterFallbackMode();
+    });
+    hls.loadSource(videoUrl);
+    hls.attachMedia(video);
+
+    return () => {
+      disposeHls();
+    };
+  }, [episode.id, isHlsSource, videoUrl, enterFallbackMode]);
 
   // 폴백 모드에서는 스토어에도 알린다.
   // (피드의 비활성 미리보기까지 전역 플래그를 건드리지 않도록 활성 표면에서만 호출)
@@ -381,7 +433,7 @@ export function VideoSurface({
       <video
         ref={videoRef}
         data-episode-id={episode.id}
-        src={episode.videoUrl.length > 0 ? episode.videoUrl : undefined}
+        src={episode.videoUrl.length > 0 && !isHlsSource ? episode.videoUrl : undefined}
         poster={episode.posterUrl || undefined}
         playsInline
         preload="metadata"

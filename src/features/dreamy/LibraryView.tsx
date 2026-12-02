@@ -1,7 +1,7 @@
-// LibraryView — SCR_LIBRARY: 내 서재 (코인 지갑 · 일일 출석 · 이어보기 · 찜한 드라마 · 데이터 초기화)
+// LibraryView — SCR_LIBRARY: 내 서재 (계정/로그인 · 코인 지갑 · 일일 출석 · 이어보기 · 찜한 드라마 · 데이터 초기화 · 법적 고지)
 // 이어보기 목록은 계약 함수 getSortedWatchHistory, 진행률은 computeSeriesProgressPercent로만 만든다.
 import { useMemo } from 'react';
-import { Bookmark, CheckCircle2, Clock, Coins, Gift, Play, RotateCcw } from 'lucide-react';
+import { Bookmark, CheckCircle2, Clock, Coins, Gift, Play, Plus, RotateCcw, User } from 'lucide-react';
 import type { Series, WatchHistoryEntry } from '@/contracts/schema';
 import { DAILY_BONUS_COINS } from '@/contracts/stateMachine';
 import {
@@ -153,6 +153,8 @@ function BookmarkCard({ series, onOpen, onToggleBookmark }: BookmarkCardProps) {
 
 export function LibraryView() {
   const wallet = useDreamyStore((s) => s.wallet);
+  const authUser = useDreamyStore((s) => s.authUser);
+  const openModal = useDreamyStore((s) => s.openModal);
   const watchHistoryBySeriesId = useDreamyStore((s) => s.watchHistoryBySeriesId);
   const bookmarkedSeriesIds = useDreamyStore((s) => s.bookmarkedSeriesIds);
   const claimDailyBonus = useDreamyStore((s) => s.claimDailyBonus);
@@ -184,16 +186,53 @@ export function LibraryView() {
         <h1 className="text-lg font-bold text-white">{t('library.title')}</h1>
       </header>
 
-      {/* 1) 코인 지갑 & 일일 출석 */}
+      {/* 1) 계정 / 로그인 (게스트면 로그인 유도, 로그인 상태면 계정 관리) */}
+      <section className="px-4 pt-3">
+        <div className="flex items-center gap-2.5 rounded-2xl border border-white/8 bg-white/[0.04] px-3 py-2.5">
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/8 text-white/70"
+            aria-hidden="true"
+          >
+            <User className="h-4 w-4" strokeWidth={2.2} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[12.5px] leading-snug font-bold text-white">
+              {authUser ? authUser.displayName : t('auth.guest_label')}
+            </p>
+            <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-snug font-medium text-white/45">
+              {authUser?.email ?? t('auth.guest_desc')}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openModal('MOD_AUTH')}
+            className="shrink-0 rounded-full border border-rose-400/30 bg-rose-500/15 px-3 py-1.5 text-[11px] font-bold text-rose-100 transition-colors active:bg-rose-500/25"
+          >
+            {authUser ? t('auth.manage_cta') : t('auth.login_cta')}
+          </button>
+        </div>
+      </section>
+
+      {/* 2) 코인 지갑 & 일일 출석 */}
       <section className="px-4 pt-3">
         <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#1b1230] via-[#12101c] to-[#0c0c12] p-4">
           <div
             className="pointer-events-none absolute -top-8 -right-6 h-24 w-24 rounded-full bg-rose-500/20 blur-2xl"
             aria-hidden="true"
           />
-          <div className="relative flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-white/55">
-            <Coins className="h-3.5 w-3.5" />
-            <span>{t('library.wallet_title')}</span>
+          <div className="relative flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-white/55">
+              <Coins className="h-3.5 w-3.5" />
+              <span>{t('library.wallet_title')}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => openModal('MOD_SHOP')}
+              className="flex shrink-0 items-center gap-1 rounded-full border border-amber-300/35 bg-amber-300/15 px-2.5 py-1 text-[10.5px] font-bold text-amber-100 transition-colors active:bg-amber-300/25"
+            >
+              <Plus className="h-3 w-3" strokeWidth={2.8} />
+              {t('shop.open_button')}
+            </button>
           </div>
           <p className="relative mt-1 text-[26px] leading-tight font-extrabold tracking-tight text-white">
             {t('library.coins_unit', { coins: wallet.coins })}
@@ -224,7 +263,7 @@ export function LibraryView() {
         </div>
       </section>
 
-      {/* 2) 이어보기 */}
+      {/* 3) 이어보기 */}
       <section className="px-4 pt-6">
         <h2 className="mb-2.5 text-[13px] font-bold tracking-tight text-white">
           {t('library.continue_watching')}
@@ -253,7 +292,7 @@ export function LibraryView() {
         )}
       </section>
 
-      {/* 3) 찜한 드라마 */}
+      {/* 4) 찜한 드라마 */}
       <section className="px-4 pt-6">
         <h2 className="mb-2.5 text-[13px] font-bold tracking-tight text-white">
           {t('library.bookmarks_title')}
@@ -282,7 +321,7 @@ export function LibraryView() {
         )}
       </section>
 
-      {/* 4) 데이터 초기화 */}
+      {/* 5) 데이터 초기화 */}
       <section className="px-4 pt-8">
         <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3.5">
           <p className="text-[11px] leading-relaxed font-medium text-white/45">
@@ -298,6 +337,29 @@ export function LibraryView() {
           </button>
         </div>
       </section>
+
+      {/* 6) 법적 고지 */}
+      <footer className="flex items-center justify-center gap-2.5 px-4 pt-6 pb-1 text-[10.5px] font-medium text-white/35">
+        <a
+          href="./privacy.html"
+          target="_blank"
+          rel="noreferrer"
+          className="transition-colors active:text-white/60"
+        >
+          {t('legal.privacy')}
+        </a>
+        <span className="text-white/20" aria-hidden="true">
+          ·
+        </span>
+        <a
+          href="./terms.html"
+          target="_blank"
+          rel="noreferrer"
+          className="transition-colors active:text-white/60"
+        >
+          {t('legal.terms')}
+        </a>
+      </footer>
     </div>
   );
 }

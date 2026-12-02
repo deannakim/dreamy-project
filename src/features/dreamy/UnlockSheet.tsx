@@ -1,6 +1,6 @@
-// UnlockSheet — MOD_UNLOCK: 코인 해금 확인 + 무료 광고 보상 충전
+// UnlockSheet — MOD_UNLOCK: 코인 해금 확인 + 무료 광고 보상 충전 + 코인 충전소 바로가기
 // 해금 판정/차감은 스토어 액션(unlockEpisodeWithCoins)에만 맡기고, 화면은 비교·안내만 담당한다.
-import { Coins, Lock, Sparkles } from 'lucide-react';
+import { Coins, Lock, Plus, Sparkles } from 'lucide-react';
 import type { Episode, Series } from '@/contracts/schema';
 import { getSequentialUnlockPlan } from '@/contracts/rules';
 import { REWARD_AD_COINS } from '@/contracts/stateMachine';
@@ -40,6 +40,7 @@ export function UnlockSheet() {
   const unlockedEpisodeIds = useDreamyStore((s) => s.unlockedEpisodeIds);
   const rewardAdCountdownSec = useDreamyStore((s) => s.rewardAdCountdownSec);
   const closeModal = useDreamyStore((s) => s.closeModal);
+  const openModal = useDreamyStore((s) => s.openModal);
   const unlockEpisodeWithCoins = useDreamyStore((s) => s.unlockEpisodeWithCoins);
   const startRewardAd = useDreamyStore((s) => s.startRewardAd);
 
@@ -220,6 +221,23 @@ export function UnlockSheet() {
             {isAdRunning
               ? t('unlock.reward_ad_counting', { sec: rewardAdCountdownSec ?? 0 })
               : t('unlock.reward_ad_button', { coins: REWARD_AD_COINS })}
+          </button>
+
+          {/* 보조: 코인 충전소 바로 열기 */}
+          <button
+            type="button"
+            onClick={() => {
+              openModal('MOD_SHOP');
+            }}
+            className={[
+              'mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5',
+              'text-[12.5px] font-semibold transition-transform duration-150 active:scale-[0.98]',
+              'outline-none focus-visible:ring-2 focus-visible:ring-rose-300/50',
+              'border-white/16 bg-white/[0.05] text-white/80',
+            ].join(' ')}
+          >
+            <Plus className="h-3.5 w-3.5" strokeWidth={2.6} />
+            {t('shop.open_button')}
           </button>
         </>
       ) : null}
